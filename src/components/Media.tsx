@@ -5,6 +5,10 @@ function formatDate(iso: string): string {
   return iso.split('-').join('. ') + '.'
 }
 
+function getLinkLabel(url: string): string {
+  return /youtube\.com|youtu\.be/i.test(url) ? '영상 보기' : '원문 보기'
+}
+
 export default function Media() {
   return (
     <section className="section" id="media">
@@ -35,7 +39,7 @@ export default function Media() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    원문 보기
+                    {getLinkLabel(item.sourceUrl)}
                   </a>
                 ) : (
                   <span className="media-link is-pending">링크 준비 중</span>
