@@ -41,7 +41,6 @@ export const nav: NavItem[] = [
   { label: '비전', href: '#vision' },
   { label: '시정 기록', href: '#records' },
   { label: '걸어온 길', href: '#career' },
-  { label: '자료실', href: '#press-kit' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -99,11 +98,11 @@ export const about = {
 // 숫자 밴드 — 검증된 경력 숫자만 사용합니다 (임의 수치 금지)
 // ---------------------------------------------------------------------------
 
-export const stats: { items: { value: string; unit: string; label: string }[] } = {
+export const stats: { items: { text: string }[] } = {
   items: [
-    { value: '34', unit: '회', label: '행정고시 합격' },
-    { value: '4', unit: '대', label: '새만금개발청장' },
-    { value: '9', unit: '기', label: '민선 남원시장' },
+    { text: '제34회 행정고시 합격' },
+    { text: '제4대 새만금개발청장' },
+    { text: '민선9기 남원시장' },
   ],
 }
 
@@ -112,7 +111,7 @@ export const stats: { items: { value: string; unit: string; label: string }[] } 
 // ---------------------------------------------------------------------------
 
 export const quote = {
-  text: '시민과 함께하는\n경제도시 남원',
+  text: '시민과 함께하는 경제도시 남원',
   source: '민선9기 시정 비전',
   // 배경: 지리산 능선 (Wikimedia Commons, CC BY 2.0, eimoberg — 푸터 출처 표기)
   background: asset('/images/jirisan-ridge.jpg'),
@@ -155,6 +154,7 @@ export const career: { title: string; caption: string; groups: CareerGroup[] } =
       label: '학력',
       labelEn: 'Academic',
       items: [
+        { title: '군산남중학교 졸업' },
         { title: '전라고등학교 졸업' },
         { title: '연세대학교 경제학과 졸업' },
         { title: '서울대학교 행정대학원 행정학 석사' },
@@ -391,6 +391,49 @@ export const media: { title: string; subtitle: string; items: MediaItem[] } = {
   ],
 }
 
+export interface InstagramItem {
+  image: string
+  alt: string
+  caption: string
+}
+
+export const instagram: {
+  username: string
+  href: string
+  label: string
+  title: string
+  subtitle: string
+  items: InstagramItem[]
+} = {
+  username: 'yangcm01',
+  href: 'https://www.instagram.com/yangcm01/',
+  label: 'Instagram',
+  title: '@yangcm01',
+  subtitle: '현장 사진과 짧은 기록',
+  items: [
+    {
+      image: asset('/images/gallery/inauguration.jpg'),
+      alt: '민선9기 남원시장 취임식 현장',
+      caption: '취임식',
+    },
+    {
+      image: asset('/images/gallery/tour.jpg'),
+      alt: '읍면동 순회 현장소통 간담회',
+      caption: '현장소통',
+    },
+    {
+      image: asset('/images/gallery/welfare.jpg'),
+      alt: '노인복지관 방문 현장',
+      caption: '복지관 방문',
+    },
+    {
+      image: asset('/images/gallery/maninuichong.jpg'),
+      alt: '만인의총 참배 현장',
+      caption: '만인의총',
+    },
+  ],
+}
+
 // ---------------------------------------------------------------------------
 // Press Kit (자료실)
 // 파일은 public/press/ 에 두거나, R2 업로드 후 asset() 경로를 유지하면 됩니다.
@@ -452,11 +495,19 @@ export const contact: {
   email: { label: string; address: string }
 } = {
   title: '연결하기',
-  subtitle: '공식 채널을 통해 소식을 확인하실 수 있습니다.',
+  subtitle: '개인 기록은 인스타그램에서, 민원과 행정 정보는 남원시청 공식 창구에서 확인해 주세요.',
   officialNotice: '공식 민원은 남원시청 공식 창구를 이용해 주세요.',
   links: [
-    { label: '남원시청 공식 홈페이지', href: '#', description: '행정 민원·시정 소식' },
-    { label: '공식 SNS', href: '#', description: '일정과 현장 소식' },
+    {
+      label: 'Instagram @yangcm01',
+      href: 'https://www.instagram.com/yangcm01/',
+      description: '현장 사진과 짧은 기록',
+    },
+    {
+      label: '남원시청 공식 홈페이지',
+      href: 'https://www.namwon.go.kr/',
+      description: '행정 민원·시정 소식',
+    },
   ],
   email: { label: '언론 문의 이메일', address: 'contact@yangchungmo.kr' },
 }
@@ -479,7 +530,7 @@ export const footer: {
 } = {
   copyright: '© 2026 Yang Chungmo. Personal archive site.',
   disclaimer:
-    '본 사이트는 양충모 개인 브랜드/기록용 사이트이며, 공식 행정 민원 창구가 아닙니다. 공식 민원은 남원시청 공식 창구를 이용해 주세요.',
+    '본 사이트는 양충모 개인 페이지이며, 공식 행정 민원 창구가 아닙니다. 공식 민원은 남원시청 공식 창구를 이용해 주세요.',
   updated: '본 페이지의 기록은 2026년 7월 기준입니다.',
   sourcesTitle: '출처 / 참고자료',
   sources: [
@@ -494,6 +545,10 @@ export const footer: {
     {
       label: '학력·경력 참고: 위키백과 — 양충모',
       url: 'https://ko.wikipedia.org/wiki/%EC%96%91%EC%B6%A9%EB%AA%A8',
+    },
+    {
+      label: 'Instagram 계정: 양충모 (@yangcm01)',
+      url: 'https://www.instagram.com/yangcm01/',
     },
     {
       label: '지리산 사진: eimoberg, CC BY 2.0, Wikimedia Commons',

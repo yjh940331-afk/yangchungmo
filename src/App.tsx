@@ -9,7 +9,6 @@ import PlaceBand from './components/PlaceBand'
 import FirstMoves from './components/FirstMoves'
 import Gallery from './components/Gallery'
 import Media from './components/Media'
-import PressKit from './components/PressKit'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -202,7 +201,6 @@ export default function App() {
         <PlaceBand />
         <FirstMoves />
         <CareerTimeline />
-        <PressKit />
         <Contact />
       </main>
       <Footer />

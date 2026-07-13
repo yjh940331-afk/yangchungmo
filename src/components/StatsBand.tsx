@@ -1,23 +1,17 @@
 import { stats } from '../data/siteContent'
 
-/** 검증된 경력 숫자를 예산서/기록물처럼 보여주는 신뢰 밴드 */
+/** 첫 화면 아래에서 주요 경력을 한 줄로 요약하는 약력 밴드 */
 export default function StatsBand() {
   return (
-    <section className="stats-band" aria-label="주요 경력 숫자">
+    <section className="stats-band" aria-label="주요 경력 요약">
       <div className="container">
-        <dl className="stats-inner">
+        <ul className="stats-inner">
           {stats.items.map((item) => (
-            <div key={item.label} className="stat reveal">
-              <dt className="stat-label">{item.label}</dt>
-              <dd className="stat-value">
-                <span className="stat-number" data-count-to={item.value}>
-                  {item.value}
-                </span>
-                <span className="stat-unit">{item.unit}</span>
-              </dd>
-            </div>
+            <li key={item.text} className="stat reveal">
+              <span className="stat-value">{item.text}</span>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </section>
   )

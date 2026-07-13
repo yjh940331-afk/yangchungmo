@@ -52,11 +52,16 @@ export default function About() {
         }}
       >
         <div className="container">
-          <blockquote className="quote-inner reveal">
-            <span className="quote-mark" aria-hidden="true">
-              “
-            </span>
-            <p className="quote-text">{quote.text}</p>
+          <blockquote className="quote-inner">
+            <p className="quote-text">
+              <span className="quote-mark" aria-hidden="true">
+                “
+              </span>
+              {quote.text}
+              <span className="quote-mark quote-mark-end" aria-hidden="true">
+                ”
+              </span>
+            </p>
             <footer className="quote-source">{quote.source}</footer>
           </blockquote>
         </div>

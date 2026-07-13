@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section className="section contact-section on-dark" id="contact">
       <div className="container">
-        <SectionHead no="08" label="Contact" title={contact.title} subtitle={contact.subtitle} />
+        <SectionHead no="07" label="Contact" title={contact.title} subtitle={contact.subtitle} />
 
         <div className="contact-grid">
           {contact.links.map((link) => {
@@ -24,12 +24,6 @@ export default function Contact() {
               </div>
             )
           })}
-
-          <div className="contact-item reveal">
-            <h3>{contact.email.label}</h3>
-            <p>언론·기관 관련 문의</p>
-            <a href={`mailto:${contact.email.address}`}>{contact.email.address}</a>
-          </div>
         </div>
 
         <p className="contact-official reveal">{contact.officialNotice}</p>

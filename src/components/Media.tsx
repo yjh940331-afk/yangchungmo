@@ -1,4 +1,4 @@
-import { media } from '../data/siteContent'
+import { instagram, media } from '../data/siteContent'
 import SectionHead from './SectionHead'
 
 function formatDate(iso: string): string {
@@ -112,6 +112,28 @@ export default function Media() {
             )
           })}
         </ul>
+
+        <div className="instagram-strip reveal" aria-label="인스타그램 현장 기록">
+          <div className="instagram-head">
+            <span>{instagram.label}</span>
+            <h3>{instagram.title}</h3>
+            <p>{instagram.subtitle}</p>
+            <a href={instagram.href} target="_blank" rel="noopener noreferrer">
+              인스타그램 보기
+            </a>
+          </div>
+
+          <ul className="instagram-list">
+            {instagram.items.map((item) => (
+              <li key={item.caption} className="instagram-card">
+                <a href={instagram.href} target="_blank" rel="noopener noreferrer">
+                  <img src={item.image} alt={item.alt} width="1000" height="562" loading="lazy" />
+                  <span>{item.caption}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
