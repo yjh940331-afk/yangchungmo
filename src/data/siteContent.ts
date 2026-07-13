@@ -154,7 +154,7 @@ export const career: { title: string; caption: string; groups: CareerGroup[] } =
       label: '학력',
       labelEn: 'Academic',
       items: [
-        { title: '군산남중학교 졸업' },
+        { title: '남원중학교 졸업' },
         { title: '전라고등학교 졸업' },
         { title: '연세대학교 경제학과 졸업' },
         { title: '서울대학교 행정대학원 행정학 석사' },
@@ -543,9 +543,10 @@ export const footer: {
       url: 'https://www.namwon.go.kr/mayor/index.do',
     },
     {
-      label: '학력·경력 참고: 위키백과 — 양충모',
+      label: '경력 참고: 위키백과 — 양충모',
       url: 'https://ko.wikipedia.org/wiki/%EC%96%91%EC%B6%A9%EB%AA%A8',
     },
+    { label: '학력 확인: 사용자 제공 정보 (남원중학교, 전라고등학교)' },
     {
       label: 'Instagram 계정: 양충모 (@yangcm01)',
       url: 'https://www.instagram.com/yangcm01/',
