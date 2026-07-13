@@ -5,13 +5,14 @@ export default function StatsBand() {
   return (
     <section className="stats-band" aria-label="주요 경력 요약">
       <div className="container">
-        <ul className="stats-inner">
+        <p className="stats-inner stats-line reveal">
+          <span className="stats-kicker">주요 약력</span>
           {stats.items.map((item) => (
-            <li key={item.text} className="stat reveal">
+            <span key={item.text} className="stat">
               <span className="stat-value">{item.text}</span>
-            </li>
+            </span>
           ))}
-        </ul>
+        </p>
       </div>
     </section>
   )

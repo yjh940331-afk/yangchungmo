@@ -4110,3 +4110,140 @@ body {
     grid-auto-columns: minmax(215px, 78%);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Career summary ribbon — plain, readable, not button-like
+   -------------------------------------------------------------------------- */
+
+.stats-band {
+  padding: 0.82rem 0 1.05rem;
+}
+
+.stats-inner.stats-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.34rem 0.58rem;
+  margin: 0;
+  padding: 0.68rem 0.25rem;
+  list-style: none;
+  border: 0;
+  border-top: 1px solid rgba(18, 55, 96, 0.12);
+  border-bottom: 1px solid rgba(18, 55, 96, 0.12);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stats-kicker {
+  color: var(--clay);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.stats-line .stat,
+.stats-line .stat:first-child {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  align-items: baseline;
+  padding: 0;
+  border: 0;
+}
+
+.stats-line .stat + .stat::before {
+  content: '·';
+  margin-right: 0.58rem;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.stats-line .stat-value {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 780;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+}
+
+@media (max-width: 720px) {
+  .stats-band {
+    padding: 0.68rem 0 0.86rem;
+  }
+
+  .stats-inner.stats-line {
+    justify-content: flex-start;
+    gap: 0.22rem 0.48rem;
+    padding: 0.62rem 0;
+  }
+
+  .stats-kicker {
+    flex: 0 0 100%;
+    font-size: 0.66rem;
+  }
+
+  .stats-line .stat,
+  .stats-line .stat:first-child {
+    flex: 0 1 auto;
+  }
+
+  .stats-line .stat + .stat::before {
+    margin-right: 0.48rem;
+  }
+
+  .stats-line .stat-value {
+    font-size: 0.82rem;
+    line-height: 1.42;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile career rows — align timeline dots with text
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .career-row {
+    display: grid;
+    grid-template-columns: 0.5rem minmax(0, 1fr);
+    column-gap: 0.56rem;
+    align-items: start;
+    padding: 0.54rem 0;
+  }
+
+  .career-row::before {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    width: 0.38rem;
+    height: 0.38rem;
+    margin-top: 0.52rem;
+  }
+
+  .career-year,
+  .career-year:empty {
+    display: none;
+  }
+
+  .career-title {
+    grid-column: 2;
+    min-width: 0;
+    line-height: 1.46;
+  }
+
+  .career-status {
+    margin-right: 0.32rem;
+  }
+}
