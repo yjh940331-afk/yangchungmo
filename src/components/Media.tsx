@@ -127,7 +127,7 @@ export default function Media() {
             {instagram.items.map((item) => (
               <li key={item.caption} className="instagram-card">
                 <a href={instagram.href} target="_blank" rel="noopener noreferrer">
-                  <img src={item.image} alt={item.alt} width="1000" height="562" loading="lazy" />
+                  <img src={item.image} alt={item.alt} width="800" height="533" loading="lazy" />
                   <span>{item.caption}</span>
                 </a>
               </li>

@@ -69,8 +69,8 @@ export const about = {
   title: '남원을 위한 경제행정가',
   body: '양충모는 예산과 정책의 현장에서 쌓은 경험을 바탕으로 남원의 새로운 도약을 준비하는 경제행정가입니다. 중앙정부와 공공기관에서 쌓은 협력 경험을 남원의 미래 성장, 지역경제 회복, 시민이 체감하는 변화로 연결하는 것을 목표로 합니다.',
   photo: {
-    image: asset('/images/gallery/welfare.jpg'),
-    alt: '현장에서 시민과 인사를 나누는 양충모 남원시장',
+    image: asset('/images/official/staff-meeting.jpg'),
+    alt: '민선9기 첫 간부회의를 주재하는 양충모 남원시장',
   },
   // 인적사항 — 검증된 공개 정보만 (민주당 인물 프로필 형식 참고)
   facts: [
@@ -409,27 +409,32 @@ export const instagram: {
   href: 'https://www.instagram.com/yangcm01/',
   label: 'Instagram',
   title: '@yangcm01',
-  subtitle: '현장 사진과 짧은 기록',
+  subtitle: '남원과 시정 키워드',
   items: [
     {
-      image: asset('/images/gallery/inauguration.jpg'),
-      alt: '민선9기 남원시장 취임식 현장',
-      caption: '취임식',
+      image: asset('/images/official/population-city.jpg'),
+      alt: '해질녘 남원 시가지와 강변 전경',
+      caption: '남원 전경',
     },
     {
-      image: asset('/images/gallery/tour.jpg'),
-      alt: '읍면동 순회 현장소통 간담회',
-      caption: '현장소통',
+      image: asset('/images/official/participation-city.jpg'),
+      alt: '시민 참여와 소통을 상징하는 이미지',
+      caption: '참여도시',
     },
     {
-      image: asset('/images/gallery/welfare.jpg'),
-      alt: '노인복지관 방문 현장',
-      caption: '복지관 방문',
+      image: asset('/images/official/economy-city.jpg'),
+      alt: '성장과 경제를 상징하는 상승 화살표 이미지',
+      caption: '경제도시',
     },
     {
-      image: asset('/images/gallery/maninuichong.jpg'),
-      alt: '만인의총 참배 현장',
-      caption: '만인의총',
+      image: asset('/images/official/culture-city.jpg'),
+      alt: '꽃이 핀 남원 광한루원 풍경',
+      caption: '문화도시',
+    },
+    {
+      image: asset('/images/official/welfare-city.jpg'),
+      alt: '초록 잔디 위를 뛰는 가족 이미지',
+      caption: '복지도시',
     },
   ],
 }
@@ -539,7 +544,7 @@ export const footer: {
     { label: '전북도민일보 (2026-07-02)' },
     { label: '전주MBC (2026-05-20)' },
     {
-      label: '인물·현장 사진: 남원시청 열린시장실 제공',
+      label: '인물·현장·시정 사진: 남원시청 열린시장실 제공',
       url: 'https://www.namwon.go.kr/mayor/index.do',
     },
     {
