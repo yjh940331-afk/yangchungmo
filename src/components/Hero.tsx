@@ -31,14 +31,14 @@ export default function Hero() {
       </svg>
 
       <div className="container hero-inner">
-        <div>
+        <div className="hero-copy reveal">
           <p className="hero-position">{hero.position}</p>
           <h1 className="hero-headline">{hero.headline}</h1>
           <p className="hero-sub">{hero.subheadline}</p>
 
           <div className="hero-ctas">
             {hero.ctas.map((cta) => (
-              <a key={cta.href} href={cta.href} className="link-cta">
+              <a key={cta.href} href={cta.href} className={`hero-cta hero-cta--${cta.variant}`}>
                 {cta.label}
               </a>
             ))}
