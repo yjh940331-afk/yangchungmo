@@ -10,7 +10,9 @@ export default function StatsBand() {
             <div key={item.label} className="stat reveal">
               <dt className="stat-label">{item.label}</dt>
               <dd className="stat-value">
-                {item.value}
+                <span className="stat-number" data-count-to={item.value}>
+                  {item.value}
+                </span>
                 <span className="stat-unit">{item.unit}</span>
               </dd>
             </div>

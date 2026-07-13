@@ -17,6 +17,9 @@ export default function Header() {
 
   return (
     <header className="header">
+      <div className="scroll-progress" aria-hidden="true">
+        <span />
+      </div>
       <div className="container header-inner">
         <a href="#top" className="header-logo" aria-label={`${site.name} 홈으로 이동`}>
           <LogoMark />
