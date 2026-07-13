@@ -31,7 +31,12 @@ function getYouTubeId(url: string): string | null {
   return null
 }
 
-function getYouTubeThumbnail(url: string, quality: 'hqdefault' | 'mqdefault' = 'hqdefault') {
+function getLocalYouTubeThumbnail(url: string): string | null {
+  const id = getYouTubeId(url)
+  return id ? `/images/youtube/${id}.jpg` : null
+}
+
+function getExternalYouTubeThumbnail(url: string, quality: 'hqdefault' | 'mqdefault' = 'hqdefault') {
   const id = getYouTubeId(url)
   return id ? `https://i.ytimg.com/vi/${id}/${quality}.jpg` : null
 }
@@ -45,8 +50,8 @@ export default function Media() {
         <ul className="media-list">
           {media.items.map((item) => {
             const hasUrl = item.sourceUrl && item.sourceUrl !== '#'
-            const thumbnail = hasUrl ? getYouTubeThumbnail(item.sourceUrl) : null
-            const fallbackThumbnail = hasUrl ? getYouTubeThumbnail(item.sourceUrl, 'mqdefault') : null
+            const thumbnail = hasUrl ? getLocalYouTubeThumbnail(item.sourceUrl) : null
+            const fallbackThumbnail = hasUrl ? getExternalYouTubeThumbnail(item.sourceUrl) : null
             return (
               <li key={item.title} className="media-card reveal">
                 {hasUrl ? (
@@ -61,6 +66,8 @@ export default function Media() {
                       <img
                         src={thumbnail}
                         alt=""
+                        width="480"
+                        height="360"
                         loading="lazy"
                         onError={(event) => {
                           if (!fallbackThumbnail) return
@@ -87,7 +94,6 @@ export default function Media() {
                     </time>
                   </div>
                   <h3>{item.title}</h3>
-                  <p className="media-summary">{item.summary}</p>
 
                   {hasUrl ? (
                     <a
