@@ -2757,3 +2757,81 @@ h4 {
     height: 260px;
   }
 }
+
+/* 광한루 심볼 로고 */
+.logo-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid rgba(180, 125, 42, 0.2);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fffdf8 0%, #eef7f3 100%);
+  box-shadow: 0 8px 20px rgba(18, 55, 96, 0.1);
+  color: var(--navy);
+}
+
+.logo-mark-bg {
+  fill: rgba(255, 253, 248, 0.94);
+}
+
+.logo-mark-roof-fill {
+  fill: rgba(180, 125, 42, 0.2);
+}
+
+.logo-mark-roof-line,
+.logo-mark-beam,
+.logo-mark-pillars,
+.logo-mark-base,
+.logo-mark-water {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-mark-roof-line {
+  stroke: var(--gold);
+  stroke-width: 5;
+}
+
+.logo-mark-beam,
+.logo-mark-pillars,
+.logo-mark-base {
+  stroke: var(--navy);
+  stroke-width: 4;
+}
+
+.logo-mark-beam-thin {
+  stroke-width: 2.5;
+  opacity: 0.78;
+}
+
+.logo-mark-water {
+  stroke: var(--green);
+  stroke-width: 3;
+  opacity: 0.86;
+}
+
+.header-logo:hover .logo-mark {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(18, 55, 96, 0.14);
+}
+
+.footer-seal .logo-mark {
+  background: linear-gradient(145deg, rgba(255, 253, 248, 0.92) 0%, rgba(227, 194, 122, 0.18) 100%);
+  border-color: rgba(227, 194, 122, 0.24);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.footer-seal .logo-mark-bg {
+  fill: rgba(255, 253, 248, 0.9);
+}
+
+@media (max-width: 720px) {
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+}

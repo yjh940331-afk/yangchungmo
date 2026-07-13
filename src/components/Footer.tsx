@@ -1,4 +1,5 @@
 import { footer, site } from '../data/siteContent'
+import LogoMark from './LogoMark'
 
 export default function Footer() {
   return (
@@ -6,9 +7,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div>
           <div className="footer-seal">
-            <span className="logo-seal" aria-hidden="true">
-              양
-            </span>
+            <LogoMark />
             <span className="logo-text">{site.name}</span>
           </div>
           <p className="footer-copy">{footer.copyright}</p>
