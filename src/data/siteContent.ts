@@ -54,8 +54,8 @@ export const hero = {
   subheadline:
     '기획재정부와 새만금개발청에서 쌓은 예산·재정·정책 경험을 남원의 변화와 시민의 삶으로 연결하겠습니다.',
   badges: ['경제도시', '시민주권', '국가예산', '청렴행정', '현장소통'],
-  profileImage: asset('/images/yang-profile.jpg'),
-  profileImageAlt: '양충모 남원시장 프로필 사진',
+  profileImage: asset('/images/yang-conversation.jpg'),
+  profileImageAlt: '대화를 나누는 양충모 남원시장',
   ctas: [
     { label: '걸어온 길 보기', href: '#career', variant: 'primary' as const },
     { label: '언론 보도 보기', href: '#media', variant: 'secondary' as const },
@@ -70,8 +70,8 @@ export const about = {
   title: '남원을 위한 경제행정가',
   body: '양충모는 예산과 정책의 현장에서 쌓은 경험을 바탕으로 남원의 새로운 도약을 준비하는 경제행정가입니다. 중앙정부와 공공기관에서 쌓은 협력 경험을 남원의 미래 성장, 지역경제 회복, 시민이 체감하는 변화로 연결하는 것을 목표로 합니다.',
   photo: {
-    image: asset('/images/yang-conversation.jpg'),
-    alt: '대화를 나누는 양충모 남원시장',
+    image: asset('/images/gallery/welfare.jpg'),
+    alt: '현장에서 시민과 인사를 나누는 양충모 남원시장',
   },
   // 인적사항 — 검증된 공개 정보만 (민주당 인물 프로필 형식 참고)
   facts: [

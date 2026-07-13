@@ -48,7 +48,7 @@ export default function Hero() {
         <figure className="hero-figure">
           {/* 세로쓰기 장식 — 시정 비전을 기록물처럼 */}
           <span className="hero-vertical" aria-hidden="true">
-            시민과 함께하는 경제도시 남원
+            현장에서 듣고, 예산으로 답합니다
           </span>
           {imgError ? (
             <div className="hero-photo-fallback" role="img" aria-label={hero.profileImageAlt}>
