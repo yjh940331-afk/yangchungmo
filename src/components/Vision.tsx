@@ -5,7 +5,7 @@ export default function Vision() {
   return (
     <section className="section" id="vision">
       <div className="container">
-        <SectionHead no="03" label="Vision" title={vision.title} subtitle={vision.subtitle} />
+        <SectionHead no="04" label="Vision" title={vision.title} subtitle={vision.subtitle} />
 
         <ul className="vision-list">
           {vision.cards.map((card, i) => (

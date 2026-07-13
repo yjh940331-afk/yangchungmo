@@ -6,7 +6,7 @@ export default function FirstMoves() {
     <section className="section" id="records">
       <div className="container">
         <SectionHead
-          no="04"
+          no="05"
           label="Records"
           title={firstMoves.title}
           subtitle={firstMoves.subtitle}

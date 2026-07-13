@@ -9,41 +9,99 @@ function getLinkLabel(url: string): string {
   return /youtube\.com|youtu\.be/i.test(url) ? '영상 보기' : '원문 보기'
 }
 
+function getYouTubeId(url: string): string | null {
+  try {
+    const parsed = new URL(url)
+
+    if (parsed.hostname.includes('youtu.be')) {
+      return parsed.pathname.split('/').filter(Boolean)[0] ?? null
+    }
+
+    if (parsed.hostname.includes('youtube.com')) {
+      return (
+        parsed.searchParams.get('v') ??
+        parsed.pathname.match(/\/(?:embed|shorts)\/([^/?#]+)/)?.[1] ??
+        null
+      )
+    }
+  } catch {
+    return null
+  }
+
+  return null
+}
+
+function getYouTubeThumbnail(url: string, quality: 'hqdefault' | 'mqdefault' = 'hqdefault') {
+  const id = getYouTubeId(url)
+  return id ? `https://i.ytimg.com/vi/${id}/${quality}.jpg` : null
+}
+
 export default function Media() {
   return (
     <section className="section" id="media">
       <div className="container">
-        <SectionHead no="06" label="Media" title={media.title} subtitle={media.subtitle} />
+        <SectionHead no="01" label="Video" title={media.title} subtitle={media.subtitle} />
 
         <ul className="media-list">
           {media.items.map((item) => {
             const hasUrl = item.sourceUrl && item.sourceUrl !== '#'
+            const thumbnail = hasUrl ? getYouTubeThumbnail(item.sourceUrl) : null
+            const fallbackThumbnail = hasUrl ? getYouTubeThumbnail(item.sourceUrl, 'mqdefault') : null
             return (
-              <li key={item.title} className="media-row reveal">
-                <div className="media-meta">
-                  <span className="media-outlet">{item.outlet}</span>
-                  <time className="media-date" dateTime={item.date}>
-                    {formatDate(item.date)}
-                  </time>
-                </div>
-
-                <div>
-                  <h3>{item.title}</h3>
-                  <p className="media-summary">{item.summary}</p>
-                </div>
-
+              <li key={item.title} className="media-card reveal">
                 {hasUrl ? (
                   <a
-                    className="media-link"
+                    className="media-thumb"
                     href={item.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${item.title} 영상 보기`}
                   >
-                    {getLinkLabel(item.sourceUrl)}
+                    {thumbnail ? (
+                      <img
+                        src={thumbnail}
+                        alt=""
+                        loading="lazy"
+                        onError={(event) => {
+                          if (!fallbackThumbnail) return
+                          event.currentTarget.onerror = null
+                          event.currentTarget.src = fallbackThumbnail
+                        }}
+                      />
+                    ) : (
+                      <span className="media-thumb-fallback">{item.outlet}</span>
+                    )}
+                    <span className="media-play" aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="media-link is-pending">링크 준비 중</span>
+                  <div className="media-thumb is-pending">
+                    <span className="media-thumb-fallback">{item.outlet}</span>
+                  </div>
                 )}
+
+                <div className="media-card-body">
+                  <div className="media-meta">
+                    <span className="media-outlet">{item.outlet}</span>
+                    <time className="media-date" dateTime={item.date}>
+                      {formatDate(item.date)}
+                    </time>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="media-summary">{item.summary}</p>
+
+                  {hasUrl ? (
+                    <a
+                      className="media-link"
+                      href={item.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {getLinkLabel(item.sourceUrl)}
+                    </a>
+                  ) : (
+                    <span className="media-link is-pending">링크 준비 중</span>
+                  )}
+                </div>
               </li>
             )
           })}

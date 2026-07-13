@@ -5,7 +5,7 @@ export default function CareerTimeline() {
   return (
     <section className="section" id="career">
       <div className="container">
-        <SectionHead no="02" label="Career" title={career.title} />
+        <SectionHead no="06" label="Career" title={career.title} />
 
         {career.groups.map((group) => (
           <div key={group.label} className="career-group reveal">

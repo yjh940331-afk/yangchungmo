@@ -195,13 +195,13 @@ export default function App() {
       <main>
         <Hero />
         <StatsBand />
+        <Media />
+        <Gallery />
         <About />
-        <CareerTimeline />
         <Vision />
         <PlaceBand />
         <FirstMoves />
-        <Gallery />
-        <Media />
+        <CareerTimeline />
         <PressKit />
         <Contact />
       </main>

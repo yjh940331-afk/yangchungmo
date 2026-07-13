@@ -35,12 +35,12 @@ export interface NavItem {
 }
 
 export const nav: NavItem[] = [
+  { label: '영상', href: '#media' },
+  { label: '현장', href: '#gallery' },
   { label: '소개', href: '#about' },
-  { label: '걸어온 길', href: '#career' },
   { label: '비전', href: '#vision' },
   { label: '시정 기록', href: '#records' },
-  { label: '현장', href: '#gallery' },
-  { label: '언론', href: '#media' },
+  { label: '걸어온 길', href: '#career' },
   { label: '자료실', href: '#press-kit' },
 ]
 
@@ -57,8 +57,8 @@ export const hero = {
   profileImage: asset('/images/yang-conversation.jpg'),
   profileImageAlt: '대화를 나누는 양충모 남원시장',
   ctas: [
-    { label: '걸어온 길 보기', href: '#career', variant: 'primary' as const },
-    { label: '언론 보도 보기', href: '#media', variant: 'secondary' as const },
+    { label: '영상 보기', href: '#media', variant: 'primary' as const },
+    { label: '현장 보기', href: '#gallery', variant: 'secondary' as const },
   ],
 }
 
@@ -343,8 +343,8 @@ export interface MediaItem {
 }
 
 export const media: { title: string; subtitle: string; items: MediaItem[] } = {
-  title: '언론 속의 양충모',
-  subtitle: '보도 내용의 저작권은 각 언론사에 있으며, 본 사이트는 제목과 출처만 소개합니다.',
+  title: '영상으로 보는 양충모',
+  subtitle: '인터뷰와 보도 영상을 한눈에 확인하세요.',
   items: [
     {
       outlet: '헬로tv뉴스',

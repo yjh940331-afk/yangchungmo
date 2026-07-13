@@ -6,7 +6,7 @@ export default function Gallery() {
   return (
     <section className="section" id="gallery">
       <div className="container">
-        <SectionHead no="05" label="On the Ground" title={gallery.title} subtitle={gallery.subtitle} />
+        <SectionHead no="02" label="On the Ground" title={gallery.title} subtitle={gallery.subtitle} />
 
         <ul className="gallery-grid">
           {gallery.items.map((item) => (

@@ -6,7 +6,7 @@ export default function About() {
     <>
       <section className="section" id="about">
         <div className="container">
-          <SectionHead no="01" label="About" title={about.title} />
+          <SectionHead no="03" label="About" title={about.title} />
 
           <div className="about-grid">
             <div>
