@@ -40,6 +40,7 @@ export const nav: NavItem[] = [
   { label: '소개', href: '#about' },
   { label: '비전', href: '#vision' },
   { label: '시정 기록', href: '#records' },
+  { label: '일지', href: '#journal' },
   { label: '걸어온 길', href: '#career' },
 ]
 
@@ -260,6 +261,64 @@ export const firstMoves: { title: string; subtitle: string; items: RecordItem[] 
       label: '시정 운영',
       title: '국가예산 확보와 지역경제 회복',
       description: '국가예산 확보와 지역경제 회복을 중심에 둔 시정 운영 방향을 밝혔습니다.',
+    },
+  ],
+}
+
+// ---------------------------------------------------------------------------
+// 시정 일지 (Journal)
+// 최신 항목이 위로 오도록 정렬합니다. 날짜가 확인되지 않은 항목은 월까지만 표기합니다.
+// ---------------------------------------------------------------------------
+
+export interface JournalEntry {
+  date: string // 표기용 (예: '2026. 07. 07.' 또는 '2026. 07.')
+  tag: string // 분류 (선거 / 취임 / 재정 / 현장 / 보고회 등)
+  title: string
+  note?: string
+}
+
+export const journal: {
+  title: string
+  subtitle: string
+  caption: string
+  entries: JournalEntry[]
+} = {
+  title: '시정 일지',
+  subtitle: '민선9기 남원시정의 주요 행보를 날짜순으로 기록합니다.',
+  caption: '일지는 시정 진행에 따라 계속 업데이트됩니다.',
+  entries: [
+    {
+      date: '2026. 07. 07.',
+      tag: '보고회',
+      title: '미래산업농정국 2026년 주요업무계획 보고회 주재',
+    },
+    {
+      date: '2026. 07.',
+      tag: '현장',
+      title: '읍면동 순회 현장소통 간담회',
+      note: '민선9기 출범과 함께 읍면동을 직접 찾아 시민 의견을 듣고 있습니다.',
+    },
+    {
+      date: '2026. 07.',
+      tag: '현장',
+      title: '노인복지관 · 남원향교 등 시민 현장 방문',
+    },
+    {
+      date: '2026. 07.',
+      tag: '재정',
+      title: '1호 결재 — 2026년 제3회 추가경정예산 편성 계획',
+      note: '취임 후 첫 결재로 민생·농업·청년 중심의 재정 방향을 제시했습니다.',
+    },
+    {
+      date: '2026. 07. 01.',
+      tag: '취임',
+      title: '민선9기 전북특별자치도 남원시장 취임',
+      note: '취임 후 만인의총을 찾아 참배했습니다.',
+    },
+    {
+      date: '2026. 06. 03.',
+      tag: '선거',
+      title: '제9회 전국동시지방선거 남원시장 당선',
     },
   ],
 }

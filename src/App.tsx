@@ -7,6 +7,7 @@ import CareerTimeline from './components/CareerTimeline'
 import Vision from './components/Vision'
 import PlaceBand from './components/PlaceBand'
 import FirstMoves from './components/FirstMoves'
+import Journal from './components/Journal'
 import Gallery from './components/Gallery'
 import Media from './components/Media'
 import Contact from './components/Contact'
@@ -200,10 +201,24 @@ export default function App() {
         <Vision />
         <PlaceBand />
         <FirstMoves />
+        <Journal />
         <CareerTimeline />
         <Contact />
       </main>
       <Footer />
+      <a href="#top" className="back-to-top" aria-label="맨 위로 이동">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 19V5M5 12l7-7 7 7"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span>TOP</span>
+      </a>
     </>
   )
 }

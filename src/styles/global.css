@@ -4247,3 +4247,233 @@ body {
     margin-right: 0.32rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   시정 일지 (Journal) — 관보식 날짜 타임라인
+   -------------------------------------------------------------------------- */
+
+.journal-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.journal-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.2rem 1.5rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  padding: 1.15rem 0;
+}
+
+.journal-row + .journal-row {
+  border-top: 1px solid var(--hairline);
+}
+
+/* 세로 괘선 — 노드 열을 관통 */
+.journal-row::before {
+  content: '';
+  position: absolute;
+  left: calc(8.2rem + 0.6rem + 0.75rem - 0.5px);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.journal-row:first-child::before {
+  top: 1.55rem;
+}
+
+.journal-row:last-child::before {
+  bottom: auto;
+  height: 1.55rem;
+}
+
+.journal-date {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+  padding-top: 0.14rem;
+  text-align: right;
+}
+
+.journal-node {
+  position: relative;
+  z-index: 1;
+  width: 0.62rem;
+  height: 0.62rem;
+  margin: 0.42rem auto 0;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px var(--ivory);
+}
+
+.journal-row:first-child .journal-node {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.journal-body {
+  min-width: 0;
+}
+
+.journal-tag {
+  display: inline-block;
+  margin-bottom: 0.38rem;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid rgba(0, 78, 162, 0.28);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+  background: rgba(0, 78, 162, 0.05);
+}
+
+.journal-body h3 {
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+.journal-body p {
+  margin-top: 0.35rem;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.journal-caption {
+  margin-top: 1.6rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .journal-row {
+    grid-template-columns: 1.4rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+    padding: 1rem 0;
+  }
+
+  .journal-row::before {
+    left: calc(0.7rem - 0.5px);
+  }
+
+  .journal-date {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding-top: 0;
+  }
+
+  .journal-node {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0.28rem;
+  }
+
+  .journal-body {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0.3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   연결하기 아이콘
+   -------------------------------------------------------------------------- */
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.85rem;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 188, 133, 0.45);
+  color: var(--gold-soft);
+  background: rgba(244, 240, 230, 0.04);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.contact-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact-item:hover .contact-icon {
+  background: rgba(217, 188, 133, 0.14);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   맨 위로 버튼
+   -------------------------------------------------------------------------- */
+
+.back-to-top {
+  position: fixed;
+  right: 1.3rem;
+  bottom: 1.3rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold-soft);
+  border: 1px solid rgba(217, 188, 133, 0.5);
+  box-shadow: 0 10px 26px rgba(7, 28, 53, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+.back-to-top svg {
+  width: 15px;
+  height: 15px;
+}
+
+.back-to-top span {
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.page-is-scrolled .back-to-top {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--navy-deep);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 720px) {
+  .back-to-top {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media print {
+  .back-to-top {
+    display: none;
+  }
+}
