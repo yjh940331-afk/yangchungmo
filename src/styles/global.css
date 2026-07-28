@@ -4472,8 +4472,169 @@ body {
   }
 }
 
+/* --------------------------------------------------------------------------
+   헤더 우측 액션 (큰 글씨 토글 + 모바일 메뉴)
+   -------------------------------------------------------------------------- */
+
+.header-inner {
+  justify-content: flex-start;
+}
+
+.header-logo {
+  order: 1;
+}
+
+.header-nav {
+  order: 2;
+  margin-left: auto;
+}
+
+.header-actions {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.5rem;
+}
+
+.font-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.font-toggle-plus {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--blue);
+  transform: translateY(-0.28em);
+}
+
+.font-toggle:hover {
+  border-color: var(--gold);
+}
+
+.font-toggle[aria-pressed='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-dark);
+}
+
+.font-toggle[aria-pressed='true'] .font-toggle-plus {
+  color: var(--gold-soft);
+}
+
+@media (max-width: 860px) {
+  .header-actions {
+    margin-left: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   큰 글씨 모드 — 고령 방문자를 위한 가독성 확대
+   -------------------------------------------------------------------------- */
+
+html.font-large {
+  --fs-base: 1.1875rem; /* 19px */
+  --fs-sm: 1.0625rem;
+  --fs-xs: 0.9375rem;
+  --fs-lg: 1.3125rem;
+  --fs-h3: 1.3125rem;
+  --lh-body: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   본문 바로가기 (스킵 링크) — 키보드/스크린리더 접근성
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1.2rem;
+  background: var(--navy);
+  color: var(--on-dark);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   인쇄 최적화 — 기자·보좌진이 문서로 출력해 쓸 수 있게
+   -------------------------------------------------------------------------- */
+
 @media print {
-  .back-to-top {
-    display: none;
+  .back-to-top,
+  .skip-link,
+  .header,
+  .menu-toggle,
+  .font-toggle,
+  .hero-ridge,
+  .hero-ctas,
+  .media-thumb,
+  .media-play,
+  .instagram-strip,
+  .scroll-progress {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .hero,
+  .quote-band,
+  .stats-band,
+  .contact-section,
+  .on-dark {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .hero *,
+  .quote-band *,
+  .contact-section *,
+  .on-dark * {
+    color: #111 !important;
+  }
+
+  .section {
+    padding: 1.6rem 0;
+    break-inside: avoid-page;
+  }
+
+  .gallery-item img,
+  .about-photo img {
+    max-height: 220px;
+    width: auto;
+  }
+
+  a::after {
+    content: '';
   }
 }

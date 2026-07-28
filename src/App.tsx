@@ -191,8 +191,11 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main">
+        본문 바로가기
+      </a>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <StatsBand />
         <Media />

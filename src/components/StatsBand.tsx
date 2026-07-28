@@ -1,32 +1,10 @@
 import { stats } from '../data/siteContent'
 
 /**
- * 문구 안의 첫 숫자를 카운트업 대상으로 감쌉니다.
- * 예: "제34회 행정고시 합격" → 제[34]회 행정고시 합격
- * App.tsx 의 IntersectionObserver 가 .stat-number[data-count-to] 를 찾아 애니메이션합니다.
+ * 첫 화면 아래에서 주요 경력을 한 줄로 요약하는 약력 밴드.
+ * 참고: 34회/4대/9기는 수량이 아닌 고유 서수라 카운트업 애니메이션을 쓰지 않습니다
+ * (애니메이션 중간값이 잘못된 사실처럼 보이는 순간이 생기기 때문).
  */
-function StatText({ text }: { text: string }) {
-  const match = text.match(/\d+/)
-  if (!match || match.index === undefined) {
-    return <span className="stat-value">{text}</span>
-  }
-
-  const before = text.slice(0, match.index)
-  const number = match[0]
-  const after = text.slice(match.index + number.length)
-
-  return (
-    <span className="stat-value">
-      {before}
-      <span className="stat-number" data-count-to={number}>
-        {number}
-      </span>
-      {after}
-    </span>
-  )
-}
-
-/** 첫 화면 아래에서 주요 경력을 한 줄로 요약하는 약력 밴드 */
 export default function StatsBand() {
   return (
     <section className="stats-band" aria-label="주요 경력 요약">
@@ -35,7 +13,7 @@ export default function StatsBand() {
           <span className="stats-kicker">주요 약력</span>
           {stats.items.map((item) => (
             <span key={item.text} className="stat">
-              <StatText text={item.text} />
+              <span className="stat-value">{item.text}</span>
             </span>
           ))}
         </p>
