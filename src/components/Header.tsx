@@ -49,9 +49,9 @@ export default function Header() {
         <span />
       </div>
       <div className="container header-inner">
-        <a href="#top" className="header-logo" aria-label={`${site.name} 홈으로 이동`}>
+        <a href="#top" className="header-logo" aria-label={`${site.wordmark.text} 홈으로 이동`}>
           <LogoMark />
-          <span className="logo-text">{site.name}</span>
+          <img className="header-wordmark" src={site.wordmark.image} alt={site.wordmark.text} width="535" height="129" />
         </a>
 
         <div className="header-actions">

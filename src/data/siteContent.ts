@@ -24,6 +24,7 @@ export function formatDate(iso: string): string {
 
 export const site = {
   name: '양충모',
+  wordmark: { text: '양충모입니다', image: asset('/images/yangchungmo-wordmark.png') },
   title: '양충모 | 시민과 함께하는 경제도시 남원',
   description: '양충모 남원시장의 걸어온 길, 시정 비전, 언론 보도와 기록을 소개합니다.',
   url: 'https://yangchungmo.kr',
@@ -204,8 +205,9 @@ export const career: { title: string; caption: string; groups: CareerGroup[] } =
 // ---------------------------------------------------------------------------
 
 const mayorOffice = 'https://www.namwon.go.kr/mayor'
-const pledgePlanUrl = `${mayorOffice}/index.do?menuUid=9be51b0e9e1479a4019ed81981db70af`
-const officialProfileUrl = `${mayorOffice}/index.do?menuUid=9be51b0e9e1479a4019ed81640507052`
+const mayorPage = (menuUid: string) => `${mayorOffice}/index.do?menuUid=${menuUid}`
+const pledgePlanUrl = mayorPage('9be51b0e9e1479a4019ed81981db70af')
+const officialProfileUrl = mayorPage('9be51b0e9e1479a4019ed81640507052')
 const speechPostUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0e9e1479a4019ef2fd6a2d466a&menuUid=9be51b0e9e1479a4019ed8168e2e705a&postUid=`
 const inaugurationUrl = `${speechPostUrl}9be51b0f9efe03dc019f205f416440b7`
 const photoPostUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0f9e147bbd019edd7207773c49&menuUid=9be51b0e9e1479a4019ed817820b7071&postUid=`
@@ -790,6 +792,44 @@ export const pressKit = {
   ],
 }
 
+export const mayorOfficeLinks = {
+  home: `${mayorOffice}/index.do`,
+  groups: [
+    {
+      title: '시장 소개',
+      links: [
+        { label: '인사말', url: mayorPage('9be51b0e9e1479a4019ed814a413702b') },
+        { label: '걸어온 길', url: officialProfileUrl },
+        { label: '말과 글', url: mayorPage('9be51b0e9e1479a4019ed8168e2e705a') },
+        { label: '역대 남원시장', url: mayorPage('9be51b0e9e1479a4019ed81dd3cd7138') },
+      ],
+    },
+    {
+      title: '일정과 현장',
+      links: [
+        { label: '주요 일정', url: mayorPage('9be51b0e9e1479a4019ed8174a5f706d') },
+        { label: '포토갤러리', url: `${mayorOffice}/board/post/list.do?boardUid=9be51b0f9e147bbd019edd7207773c49&menuUid=9be51b0e9e1479a4019ed817820b7071` },
+      ],
+    },
+    {
+      title: '시정과 공약',
+      links: [
+        { label: '비전과 전략', url: mayorPage('9be51b0e9e1479a4019ed818e9557090') },
+        { label: '50개 공약 실천계획', url: pledgePlanUrl },
+        { label: '공약관리 운영 규정', url: mayorPage('9be51b0e9e1479a4019ed81b112d70ea') },
+        { label: '업무추진비 공개', url: mayorPage('9be51b0e9e1479a4019ed816e9c17061') },
+      ],
+    },
+    {
+      title: '시민 소통',
+      links: [
+        { label: '시장에게 바란다', url: mayorPage('9be51b0f9e147bbd019edd9d35c54034') },
+        { label: '정책제안', url: mayorPage('9be51b0f9e147bbd019edda1f8c7410b') },
+      ],
+    },
+  ],
+}
+
 // ---------------------------------------------------------------------------
 // Contact
 // 개인정보 수집 폼·문의 폼은 두지 않습니다. 링크와 안내만 제공합니다.
@@ -852,7 +892,11 @@ export const footer: {
     { label: '전주MBC (2026-05-20)' },
     {
       label: '인물·현장·시정 사진: 남원시청 열린시장실 제공',
-      url: 'https://www.namwon.go.kr/mayor/index.do',
+      url: mayorOfficeLinks.home,
+    },
+    {
+      label: '‘양충모입니다’ 글꼴: 경주시 신라문화체 Bold (공공누리 제1유형)',
+      url: 'https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=3288',
     },
     {
       label: '경력 참고: 위키백과 — 양충모',

@@ -49,6 +49,7 @@ npm run preview   # 빌드 결과 로컬 확인
 | 현장 갤러리 | `gallery.items` — 사진을 `public/images/gallery/` 에 넣고 `available: true` 로 변경 |
 | 언론 보도 카드 | `media.items` — `sourceUrl: '#'` 을 실제 기사 URL 로 교체 |
 | 자료실·말과 글 원문 | `pressKit.items`, `pressKit.speeches` — 발행 기관의 원문 URL 입력 |
+| 열린시장실 메뉴 | `mayorOfficeLinks.groups` — 남원시 공식 페이지로 연결 |
 | 남원시청/SNS/이메일 링크 | `contact` |
 | 푸터 고지·출처 | `footer` |
 

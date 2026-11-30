@@ -14,11 +14,9 @@
   box-shadow: none;
 }
 
-.header .logo-text {
-  font-family: var(--font-sans);
-  font-weight: 770;
-  letter-spacing: -0.035em;
-  color: var(--home-ink);
+.header-wordmark {
+  width: clamp(7.2rem, 13vw, 9rem);
+  height: auto;
 }
 
 .header-nav a {
@@ -536,6 +534,66 @@
   font-size: var(--fs-h3);
 }
 
+.office-directory {
+  margin-top: clamp(1.65rem, 4vw, 2.75rem);
+}
+
+.office-directory-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.office-directory-heading h3 {
+  color: var(--home-ink);
+  font-size: var(--fs-h3);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+.office-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.office-directory-group {
+  padding: 0.8rem 0.9rem 0.55rem;
+  border: 1px solid var(--home-line);
+  border-radius: 9px;
+  background: var(--home-paper);
+}
+
+.office-directory-group h4 {
+  margin-bottom: 0.35rem;
+  color: var(--home-ink);
+  font-size: var(--fs-sm);
+}
+
+.office-directory-group li {
+  border-top: 1px solid var(--home-line);
+}
+
+.office-directory-group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-height: 2.6rem;
+  color: var(--home-accent);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.office-directory-group a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .journal-recent {
   margin-top: clamp(1.85rem, 4vw, 3.35rem);
 }
@@ -686,6 +744,14 @@
 
   .field-card .gallery-credit {
     margin-inline: 0.65rem;
+  }
+
+  .office-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .office-directory-group {
+    padding-inline: 0.65rem;
   }
 
   .journal-featured {
