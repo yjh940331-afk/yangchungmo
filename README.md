@@ -44,6 +44,7 @@ npm run preview   # 빌드 결과 로컬 확인
 | 소개 문단 / 3개 카드 | `about` |
 | 경력 (연도 추가 포함) | `career.groups` — 검수 후 `year: '2021'` 형태로 추가 |
 | 공약 5개 분야 | `vision.cards` |
+| 첫 화면 최근 현장 | `recentFields` — 사진, 설명, 원문 출처를 입력하면 시정 기록에도 추가 |
 | 주요 현안·최근 기록 | `cityIssues`와 `journal.entries` — 일지는 최신순으로 입력하고 `journal.updated` 갱신. 이미 공개한 `id`는 공유 링크에 사용되므로 유지 |
 | 현장 갤러리 | `gallery.items` — 사진을 `public/images/gallery/` 에 넣고 `available: true` 로 변경 |
 | 언론 보도 카드 | `media.items` — `sourceUrl: '#'` 을 실제 기사 URL 로 교체 |

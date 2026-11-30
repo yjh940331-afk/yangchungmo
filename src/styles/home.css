@@ -203,6 +203,96 @@
   outline-color: var(--hero-highlight);
 }
 
+.recent-field {
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--home-line);
+  background: var(--home-paper);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.4vw, 1rem);
+}
+
+.field-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--home-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.field-card:focus-within,
+.field-card:hover {
+  border-color: #85ab96;
+}
+
+.field-card-link {
+  display: block;
+  flex: 1;
+  border-radius: 10px;
+}
+
+.field-photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+  background: var(--home-paper);
+}
+
+.field-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.field-copy {
+  padding: 0.78rem 0.95rem 0.68rem;
+}
+
+.field-copy time,
+.field-card-action {
+  color: var(--home-accent);
+  font-size: var(--fs-xs);
+  font-weight: 680;
+}
+
+.field-copy h3 {
+  margin: 0.12rem 0 0.26rem;
+  color: var(--home-ink);
+  font-size: var(--fs-lg);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.field-copy p {
+  color: var(--home-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.field-card-action {
+  display: inline-flex;
+  gap: 0.28rem;
+  margin-top: 0.4rem;
+}
+
+.field-card-link:is(:hover, :focus-visible) .field-card-action {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.field-card .gallery-credit {
+  margin: 0 0.95rem;
+  padding-block: 0.45rem;
+  border-top: 1px solid var(--home-line);
+}
+
 .journal-section {
   position: relative;
   padding-block: clamp(1.7rem, 4vw, 3.4rem);
@@ -574,6 +664,30 @@
     padding-inline: 0.77rem;
   }
 
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-card-link {
+    display: grid;
+    grid-template-columns: minmax(5rem, 34%) minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.65rem;
+  }
+
+  .field-photo {
+    align-self: start;
+    border-radius: 5px;
+  }
+
+  .field-copy {
+    padding: 0;
+  }
+
+  .field-card .gallery-credit {
+    margin-inline: 0.65rem;
+  }
+
   .journal-featured {
     grid-template-columns: 1fr;
   }
@@ -633,11 +747,14 @@
     transform: translateX(3px);
   }
 
+  .field-card.is-visible,
   .journal-featured-card.is-visible {
     animation: home-rise 0.56s cubic-bezier(0.2, 0.75, 0.25, 1) both;
   }
 
+  .field-card:nth-child(2),
   .journal-featured-card:nth-child(2) { animation-delay: 0.075s; }
+  .field-card:nth-child(3),
   .journal-featured-card:nth-child(3) { animation-delay: 0.15s; }
 
   .journal-sources a:is(:hover, :focus-visible) span {

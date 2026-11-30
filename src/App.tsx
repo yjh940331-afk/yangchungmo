@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import RecentField from './components/RecentField'
 import StatsBand from './components/StatsBand'
 import About from './components/About'
 import CareerTimeline from './components/CareerTimeline'
@@ -188,6 +189,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <RecentField />
         <Journal />
         <Vision />
         <StatsBand />

@@ -43,7 +43,7 @@ export const nav: NavItem[] = [
   { label: '공약', href: '#vision' },
   { label: '소개', href: '#about' },
   { label: '영상', href: '#media' },
-  { label: '현장', href: '#gallery' },
+  { label: '현장', href: '#recent-field' },
   { label: '자료실', href: '#press-kit' },
 ]
 
@@ -209,7 +209,7 @@ const officialProfileUrl = `${mayorOffice}/index.do?menuUid=9be51b0e9e1479a4019e
 const speechPostUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0e9e1479a4019ef2fd6a2d466a&menuUid=9be51b0e9e1479a4019ed8168e2e705a&postUid=`
 const inaugurationUrl = `${speechPostUrl}9be51b0f9efe03dc019f205f416440b7`
 const photoPostUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0f9e147bbd019edd7207773c49&menuUid=9be51b0e9e1479a4019ed817820b7071&postUid=`
-const photoLicenseUrl = 'https://www.kogl.or.kr/info/licenseType4.do'
+export const photoLicenseUrl = 'https://www.kogl.or.kr/info/licenseType4.do'
 const photos = {
   lacquer: {
     id: 'photo-lacquer-exhibition',
@@ -278,6 +278,55 @@ export interface JournalEntry {
   sources?: JournalSource[]
   photoId?: string
 }
+
+interface RecentField {
+  record: JournalEntry & { note: string; photoId: string }
+  image: string
+  alt: string
+  source: JournalSource
+}
+
+export const recentFields: RecentField[] = [
+  {
+    record: {
+      id: 'visiting-welfare-counseling',
+      date: '2026-11-30',
+      status: '자료 공개',
+      title: '시민 체감형 복지행정',
+      note: '남원시는 찾아가는 복지상담실 사진과 함께 맞춤형 복지서비스와 복지 사각지대 해소 활동을 소개했습니다.',
+      photoId: 'photo-visiting-welfare-counseling',
+    },
+    image: asset('/images/gallery/visiting-welfare-counseling.jpg'),
+    alt: '찾아가는 복지상담실 운영 부스 앞에 상담 인력과 함께 선 양충모 시장',
+    source: { label: '남원시 주민복지과', url: `${photoPostUrl}9be51b0ea17c787a01a22ad35eaf2f88` },
+  },
+  {
+    record: {
+      id: 'chunhyang-marathon',
+      date: '2026-11-28',
+      status: '행사 참석',
+      title: '춘향 전국 마라톤 대회',
+      note: '양충모 시장이 제16회 남원 춘향 전국 마라톤 대회에 참석해 참가자들에게 인사했습니다.',
+      photoId: 'photo-chunhyang-marathon',
+    },
+    image: asset('/images/gallery/chunhyang-marathon.jpeg'),
+    alt: '춘향 전국 마라톤 대회에서 마이크를 앞에 두고 인사하는 양충모 시장',
+    source: { label: '남원시 홍보전산과', url: `${photoPostUrl}9be51b0fa17c779f01a22095d6bf5f5c` },
+  },
+  {
+    record: {
+      id: 'public-market-meeting',
+      date: '2026-11-19',
+      status: '현장 간담회',
+      title: '공설시장 상인 간담회',
+      note: '양충모 시장이 공설시장 상인들과 시장의 상생·발전 방안을 논의하고 현장 건의사항을 들었습니다.',
+      photoId: 'photo-public-market-meeting',
+    },
+    image: asset('/images/gallery/public-market-meeting.png'),
+    alt: '공설시장 상인들과 마주 앉아 이야기를 나누는 양충모 시장',
+    source: { label: '남원시 홍보전산과', url: `${photoPostUrl}9be51b0ea17c787a01a1f36638e64e65` },
+  },
+]
 
 const medicalAnnouncement = { label: '보건복지부 소재지 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783928' }
 const medicalDecreeDecision = { label: '보건복지부 시행령안 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790534' }
@@ -368,6 +417,10 @@ export const cityIssues: CityIssue[] = [
 export const journal: { updated: string; entries: JournalEntry[] } = {
   updated: '2026-11-30',
   entries: [
+    ...recentFields.map(({ record, source }) => ({
+      ...record,
+      sources: [{ label: '열린시장실 원문', url: source.url }],
+    })),
     {
       id: 'medical-school-law',
       date: '2026-11-27',
@@ -506,7 +559,7 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
       title: '제9회 전국동시지방선거 남원시장 당선',
       sources: [{ label: '연합뉴스 보도', url: 'https://www.yna.co.kr/view/AKR20260603080500055' }],
     },
-  ],
+  ].sort((a, b) => b.date.localeCompare(a.date)),
 }
 
 // ---------------------------------------------------------------------------
