@@ -1,4 +1,4 @@
-import { footer, site } from '../data/siteContent'
+import { footer, formatDate, journal, site } from '../data/siteContent'
 import LogoMark from './LogoMark'
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
           </div>
           <p className="footer-copy">{footer.copyright}</p>
           <p className="footer-disclaimer">{footer.disclaimer}</p>
-          <p className="footer-updated">{footer.updated}</p>
+          <p className="footer-updated">시정 기록 확인일 <time dateTime={journal.updated}>{formatDate(journal.updated)}</time></p>
         </div>
 
         <details className="footer-sources">

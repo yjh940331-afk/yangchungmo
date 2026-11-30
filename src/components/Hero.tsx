@@ -66,17 +66,6 @@ export default function Hero() {
           )}
         </figure>
       </div>
-
-      <div className="hero-keywords">
-        <ul className="container hero-keywords-inner" aria-label="핵심 키워드">
-          {hero.badges.map((badge, i) => (
-            <li key={badge} className="hero-keyword">
-              <em aria-hidden="true">{String(i + 1).padStart(2, '0')}</em>
-              <span>{badge}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   )
 }

@@ -6,10 +6,10 @@ import About from './components/About'
 import CareerTimeline from './components/CareerTimeline'
 import Vision from './components/Vision'
 import PlaceBand from './components/PlaceBand'
-import FirstMoves from './components/FirstMoves'
 import Journal from './components/Journal'
 import Gallery from './components/Gallery'
 import Media from './components/Media'
+import PressKit from './components/PressKit'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -197,15 +197,15 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Journal />
+        <Vision />
         <StatsBand />
+        <About />
+        <CareerTimeline />
+        <PlaceBand />
         <Media />
         <Gallery />
-        <About />
-        <Vision />
-        <PlaceBand />
-        <FirstMoves />
-        <Journal />
-        <CareerTimeline />
+        <PressKit />
         <Contact />
       </main>
       <Footer />

@@ -40,14 +40,14 @@ npm run preview   # 빌드 결과 로컬 확인
 
 | 수정할 내용 | siteContent.ts 의 위치 |
 | --- | --- |
-| 메인 카피 / 서브 카피 / 배지 | `hero` |
+| 메인 카피 / 서브 카피 / 주요 버튼 | `hero` |
 | 소개 문단 / 3개 카드 | `about` |
-| 경력 (연도 추가 포함) | `career.items` — 검수 후 `year: '2021'` 형태로 추가 |
-| 비전 5개 카드 | `vision.cards` |
-| 취임 초기 시정 기록 | `firstMoves.items` |
+| 경력 (연도 추가 포함) | `career.groups` — 검수 후 `year: '2021'` 형태로 추가 |
+| 공약 5개 분야 | `vision.cards` |
+| 최근 시정·전체 일지 | `journal.entries` — 최신순으로 입력하고 홈에 표시할 항목에 `featured: true` 지정, `journal.updated` 갱신 |
 | 현장 갤러리 | `gallery.items` — 사진을 `public/images/gallery/` 에 넣고 `available: true` 로 변경 |
 | 언론 보도 카드 | `media.items` — `sourceUrl: '#'` 을 실제 기사 URL 로 교체 |
-| 자료실 파일 | `pressKit.items` — 파일 업로드 후 `available: true` 로 변경 |
+| 자료실 원문 | `pressKit.items` — 남원시 등 발행 기관의 원문 URL 입력 |
 | 남원시청/SNS/이메일 링크 | `contact` |
 | 푸터 고지·출처 | `footer` |
 

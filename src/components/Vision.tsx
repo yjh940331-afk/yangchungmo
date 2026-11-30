@@ -5,7 +5,7 @@ export default function Vision() {
   return (
     <section className="section" id="vision">
       <div className="container">
-        <SectionHead no="04" label="Vision" title={vision.title} subtitle={vision.subtitle} />
+        <SectionHead title={vision.title} subtitle={vision.subtitle} />
 
         <ul className="vision-list">
           {vision.cards.map((card, i) => (
@@ -20,6 +20,9 @@ export default function Vision() {
             </li>
           ))}
         </ul>
+        <a className="media-link vision-plan-link" href={vision.planUrl} target="_blank" rel="noopener noreferrer">
+          남원시 공약 실천계획 원문
+        </a>
       </div>
     </section>
   )

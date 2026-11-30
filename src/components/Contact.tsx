@@ -49,7 +49,7 @@ export default function Contact() {
   return (
     <section className="section contact-section on-dark" id="contact">
       <div className="container">
-        <SectionHead no="08" label="Contact" title={contact.title} subtitle={contact.subtitle} />
+        <SectionHead title={contact.title} subtitle={contact.subtitle} />
 
         <div className="contact-grid">
           {contact.links.map((link) => {

@@ -1,9 +1,5 @@
-import { instagram, media } from '../data/siteContent'
+import { formatDate, instagram, media } from '../data/siteContent'
 import SectionHead from './SectionHead'
-
-function formatDate(iso: string): string {
-  return iso.split('-').join('. ') + '.'
-}
 
 function getLinkLabel(url: string): string {
   return /youtube\.com|youtu\.be/i.test(url) ? '영상 보기' : '원문 보기'
@@ -45,12 +41,12 @@ export default function Media() {
   return (
     <section className="section" id="media">
       <div className="container">
-        <SectionHead no="01" label="Video" title={media.title} subtitle={media.subtitle} />
+        <SectionHead title={media.title} subtitle={media.subtitle} />
 
         <ul className="media-list">
           {media.items.map((item) => {
             const hasUrl = item.sourceUrl && item.sourceUrl !== '#'
-            const thumbnail = hasUrl ? getLocalYouTubeThumbnail(item.sourceUrl) : null
+            const thumbnail = hasUrl ? item.thumbnailUrl ?? getLocalYouTubeThumbnail(item.sourceUrl) : null
             const fallbackThumbnail = hasUrl ? getExternalYouTubeThumbnail(item.sourceUrl) : null
             return (
               <li key={item.title} className="media-card reveal">
@@ -70,8 +66,7 @@ export default function Media() {
                         height="360"
                         loading="lazy"
                         onError={(event) => {
-                          if (!fallbackThumbnail) return
-                          event.currentTarget.onerror = null
+                          if (!fallbackThumbnail || event.currentTarget.src === fallbackThumbnail) return
                           event.currentTarget.src = fallbackThumbnail
                         }}
                       />

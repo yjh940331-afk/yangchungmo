@@ -5,12 +5,7 @@ export default function PressKit() {
   return (
     <section className="section" id="press-kit">
       <div className="container">
-        <SectionHead
-          no="07"
-          label="Press Kit"
-          title={pressKit.title}
-          subtitle={pressKit.subtitle}
-        />
+        <SectionHead title={pressKit.title} />
 
         <ul className="presskit-list">
           {pressKit.items.map((item) => (
@@ -18,19 +13,13 @@ export default function PressKit() {
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               <span className="presskit-action">
-                {item.available ? (
-                  <a href={item.fileUrl} download>
-                    {item.fileLabel}
-                  </a>
-                ) : (
-                  <span className="presskit-pending">준비 중</span>
-                )}
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.linkLabel}
+                </a>
               </span>
             </li>
           ))}
         </ul>
-
-        <p className="presskit-notice reveal">※ {pressKit.notice}</p>
       </div>
     </section>
   )

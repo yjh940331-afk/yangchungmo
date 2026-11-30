@@ -14,6 +14,10 @@ export function asset(path: string): string {
   return R2_BASE ? `${R2_BASE}${path}` : path
 }
 
+export function formatDate(iso: string): string {
+  return `${iso.split('-').join('. ')}.`
+}
+
 // ---------------------------------------------------------------------------
 // 사이트 기본 정보
 // ---------------------------------------------------------------------------
@@ -35,13 +39,12 @@ export interface NavItem {
 }
 
 export const nav: NavItem[] = [
+  { label: '시정 기록', href: '#journal' },
+  { label: '공약', href: '#vision' },
+  { label: '소개', href: '#about' },
   { label: '영상', href: '#media' },
   { label: '현장', href: '#gallery' },
-  { label: '소개', href: '#about' },
-  { label: '비전', href: '#vision' },
-  { label: '시정 기록', href: '#records' },
-  { label: '일지', href: '#journal' },
-  { label: '걸어온 길', href: '#career' },
+  { label: '자료실', href: '#press-kit' },
 ]
 
 // ---------------------------------------------------------------------------
@@ -53,12 +56,11 @@ export const hero = {
   headline: '예산을 아는 시장,\n시민과 함께 남원의 경제를 다시 세웁니다.',
   subheadline:
     '기획재정부와 새만금개발청에서 쌓은 예산·재정·정책 경험을 남원의 변화와 시민의 삶으로 연결하겠습니다.',
-  badges: ['경제도시', '시민주권', '국가예산', '청렴행정', '현장소통'],
   profileImage: asset('/images/yang-conversation.jpg'),
   profileImageAlt: '대화를 나누는 양충모 남원시장',
   ctas: [
-    { label: '영상 보기', href: '#media', variant: 'primary' as const },
-    { label: '현장 보기', href: '#gallery', variant: 'secondary' as const },
+    { label: '최근 시정 보기', href: '#journal', variant: 'primary' as const },
+    { label: '공약 실천계획', href: '#vision', variant: 'secondary' as const },
   ],
 }
 
@@ -159,7 +161,8 @@ export const career: { title: string; caption: string; groups: CareerGroup[] } =
         { title: '전라고등학교 졸업' },
         { title: '연세대학교 경제학과 졸업' },
         { title: '서울대학교 행정대학원 행정학 석사' },
-        { title: '듀크대학교 대학원 정책학 석사' },
+        { title: '듀크대학교 공공정책학 석사' },
+        { title: '가천대학교 대학원 경영학 박사' },
       ],
     },
     {
@@ -195,130 +198,167 @@ export const career: { title: string; caption: string; groups: CareerGroup[] } =
 // Vision
 // ---------------------------------------------------------------------------
 
-export interface VisionCard {
-  title: string
-  description: string
-}
+const mayorOffice = 'https://www.namwon.go.kr/mayor'
+const pledgePlanUrl = `${mayorOffice}/index.do?menuUid=9be51b0e9e1479a4019ed81981db70af`
+const officialProfileUrl = `${mayorOffice}/index.do?menuUid=9be51b0e9e1479a4019ed81640507052`
+const inaugurationUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0e9e1479a4019ef2fd6a2d466a&menuUid=9be51b0e9e1479a4019ed8168e2e705a&postUid=9be51b0f9efe03dc019f205f416440b7`
 
-export const vision: { title: string; subtitle: string; cards: VisionCard[] } = {
-  title: '시정 비전',
-  subtitle: '시민과 함께하는 경제도시 남원을 향한 다섯 가지 약속',
+export const vision = {
+  title: '민선 9기 공약 실천계획',
+  subtitle: '남원시가 공개한 5대 분야 50개 사업의 실천계획을 확인할 수 있습니다.',
+  planUrl: pledgePlanUrl,
   cards: [
     {
-      title: '경제도시 남원',
-      description: '국가예산 확보와 미래 성장동력 발굴로 지역경제의 체질을 바꿉니다.',
+      title: '경제도시',
+      description: '바이오 기업 유치와 창업 지원, 공공형 계절근로자 확대, 농업예산 단계적 확대',
     },
     {
-      title: '시민주권 행정',
-      description: '시민이 정책의 대상이 아니라 시정의 주체가 되는 행정을 지향합니다.',
+      title: '참여도시',
+      description: '시민 참여형 정책 결정, 원스톱 민원서비스, 생활체육 시설 확충',
     },
     {
-      title: '청렴한 공직문화',
-      description: '청렴하게 일하는 공직자가 존중받고 시민에게 신뢰받는 시정을 만듭니다.',
+      title: '인구도시',
+      description: '국립의학전문대학원 설립, 전북대 남원 글로컬캠퍼스, 청년 정착 지원',
     },
     {
-      title: '청년과 농업의 미래',
-      description: '농업 기반을 지키고 청년이 머물 수 있는 일자리와 정주환경을 넓힙니다.',
+      title: '문화도시',
+      description: '춘향제 100주년, 남원읍성권 역사문화길, 국립판소리산업 복합단지 조성',
     },
     {
-      title: '문화와 미래산업',
-      description: '남원의 문화유산과 미래산업을 연결해 지속 가능한 도시 경쟁력을 만듭니다.',
+      title: '복지도시',
+      description: '의료·돌봄 통합 지원, 남원의료원 필수의료 기능 강화, 에너지 복지 확대',
     },
   ],
 }
 
 // ---------------------------------------------------------------------------
-// 취임 초기 시정 기록 (First Moves)
-// "성과"로 과장하지 않고 "기록/초기 행보/시정 방향"으로만 표현합니다.
+// 시정 일지
+// 날짜는 YYYY-MM-DD 또는 YYYY-MM 형식으로 최신 항목부터 입력합니다.
 // ---------------------------------------------------------------------------
 
-export interface RecordItem {
+interface JournalSource {
   label: string
-  title: string
-  description: string
+  url: string
 }
-
-export const firstMoves: { title: string; subtitle: string; items: RecordItem[] } = {
-  title: '취임 초기 시정 기록',
-  subtitle: '민선9기 남원시정의 초기 행보와 방향을 기록합니다.',
-  items: [
-    {
-      label: '시정 비전',
-      title: '민선9기 시정 비전 발표',
-      description: '"시민과 함께하는 경제도시 남원"을 민선9기 시정 비전으로 제시했습니다.',
-    },
-    {
-      label: '1호 결재',
-      title: '2026년 제3회 추가경정예산 편성 계획',
-      description: '취임 후 첫 결재로 추가경정예산 편성 계획에 서명하며 시정을 시작했습니다.',
-    },
-    {
-      label: '재정 방향',
-      title: '민생·농업·청년 중심의 재정 투입',
-      description: '민생 안정, 농업 기반, 청년 정주환경 개선을 중심으로 재정 투입 방향을 잡았습니다.',
-    },
-    {
-      label: '시정 운영',
-      title: '국가예산 확보와 지역경제 회복',
-      description: '국가예산 확보와 지역경제 회복을 중심에 둔 시정 운영 방향을 밝혔습니다.',
-    },
-  ],
-}
-
-// ---------------------------------------------------------------------------
-// 시정 일지 (Journal)
-// 최신 항목이 위로 오도록 정렬합니다. 날짜가 확인되지 않은 항목은 월까지만 표기합니다.
-// ---------------------------------------------------------------------------
 
 export interface JournalEntry {
-  date: string // 표기용 (예: '2026. 07. 07.' 또는 '2026. 07.')
-  tag: string // 분류 (선거 / 취임 / 재정 / 현장 / 보고회 등)
+  date: string
+  status: string
   title: string
   note?: string
+  sources?: JournalSource[]
+  featured?: boolean
 }
 
-export const journal: {
-  title: string
-  subtitle: string
-  caption: string
-  entries: JournalEntry[]
-} = {
-  title: '시정 일지',
-  subtitle: '민선9기 남원시정의 주요 행보를 날짜순으로 기록합니다.',
-  caption: '일지는 시정 진행에 따라 계속 업데이트됩니다.',
+export const journal: { updated: string; entries: JournalEntry[] } = {
+  updated: '2026-11-30',
   entries: [
     {
-      date: '2026. 07. 07.',
-      tag: '보고회',
+      date: '2026-11-26',
+      status: '국비 반영 건의',
+      title: '국회 방문, 2027년 주요 사업 국비 반영 요청',
+      note: '양충모 시장은 국립의전원 설립과 피지컬 AI 물류 실증센터, 대강~대산 국도 건설 등의 국비 지원을 요청했습니다.',
+      sources: [{ label: '뉴스핌 보도', url: 'https://www.newspim.com/news/view/20261126001171' }],
+    },
+    {
+      date: '2026-11-25',
+      status: '현장 방문',
+      title: '찾아가는 농촌 왕진버스 현장 방문',
+      note: '남원농협의 왕진버스 현장을 찾았습니다. 왕진버스는 농촌 주민에게 진료·상담과 구강검진 등을 제공했습니다.',
+      sources: [
+        {
+          label: '열린시장실 일정',
+          url: `${mayorOffice}/board/post/view.do?boardUid=9be51b0f9e147bbd019edd701b723c11&menuUid=9be51b0e9e1479a4019ed8174a5f706d&postUid=9be51b0fa17c779f01a214e0a3ff0aad`,
+        },
+        { label: '전북연합신문 보도', url: 'https://www.jbyonhap.com/news/articleView.html?idxno=478573' },
+      ],
+    },
+    {
+      date: '2026-11-24',
+      status: '시행령안 의결',
+      title: '국립의전원 남원 설립, 운영 기준 마련',
+      note: '보건복지부는 10월 1일 국립의전원 소재지를 남원으로 결정했습니다. 2029년 개교를 목표로 학생 선발과 학비 지원 등 운영 기준을 마련했습니다.',
+      sources: [
+        { label: '복지부 소재지 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783928' },
+        { label: '복지부 시행령 자료', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790534' },
+      ],
+      featured: true,
+    },
+    {
+      date: '2026-11-20',
+      status: '시의회 제출',
+      title: '2027년 남원시 본예산안 1조 1,069억 원',
+      note: '남원시는 2026년 본예산보다 4.6% 늘어난 예산안을 시의회에 제출했다고 밝혔습니다. 스마트농업 육성에 144억 원을 편성했습니다.',
+      sources: [
+        { label: '연합뉴스 보도', url: 'https://www.yna.co.kr/view/AKR20261120072700055' },
+        { label: '시의회 심사 일정', url: 'https://live.council.namwon.go.kr/board/view_board.jsp?board_id=notice&contents_no=85' },
+      ],
+      featured: true,
+    },
+    {
+      date: '2026-11-13',
+      status: '업무협약 체결',
+      title: '남원·임실·순창, 전북권 말산업 공동 추진 협약',
+      note: '세 시·군은 말산업 공동 사업을 발굴하고 한국마사회 남원 유치 등에 협력하기로 했습니다.',
+      sources: [{ label: '연합뉴스 보도', url: 'https://www.yna.co.kr/view/AKR20261113122300055' }],
+    },
+    {
+      date: '2026-11-04',
+      status: '정책 간담회',
+      title: '전북교육청과 남원 교육 현안 논의',
+      note: '국립의전원과 연계한 지역 인재 양성, 전북유학 정주 여건, IB 교육 기반을 논의했습니다.',
+      sources: [{ label: '전북교육청 보도자료', url: 'https://www.jbe.go.kr/board/view.jbe?boardId=BBS_0000222&dataSid=1208343&menuCd=DOM_000000107005000000&paging=ok&searchOperation=AND&startPage=6' }],
+    },
+    {
+      date: '2026-10-08',
+      status: '실천계획 공개',
+      title: '민선 9기 5대 분야 50개 공약 확정',
+      note: '취임 100일을 맞아 경제·참여·인구·문화·복지 분야의 공약을 공개했습니다. 사업별 계획은 남원시 열린시장실에서 확인할 수 있습니다.',
+      sources: [{ label: '공약 실천계획', url: pledgePlanUrl }],
+      featured: true,
+    },
+    {
+      date: '2026-10-01',
+      status: '소재지 확정',
+      title: '국립의학전문대학원 남원 설립지 확정',
+      note: '보건복지부 설립준비위원회가 국립의전원 소재지를 남원으로 결정했습니다.',
+      sources: [{ label: '보건복지부 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783928' }],
+    },
+    {
+      date: '2026-07-07',
+      status: '업무 보고회',
       title: '미래산업농정국 2026년 주요업무계획 보고회 주재',
     },
     {
-      date: '2026. 07.',
-      tag: '현장',
-      title: '읍면동 순회 현장소통 간담회',
-      note: '민선9기 출범과 함께 읍면동을 직접 찾아 시민 의견을 듣고 있습니다.',
+      date: '2026-07-02',
+      status: '취임 첫 결재',
+      title: '2026년 제3회 추가경정예산 편성 계획 결재',
+      note: '민생 안정과 농업 기반, 청년 정주환경 개선을 중심으로 재정 편성 방향을 제시했습니다.',
+      sources: [{ label: '뉴스핌 보도', url: 'https://www.newspim.com/news/view/20260702000914' }],
     },
     {
-      date: '2026. 07.',
-      tag: '현장',
+      date: '2026-07-01',
+      status: '취임',
+      title: '민선 9기 전북특별자치도 남원시장 취임',
+      note: '취임사에서 ‘시민과 함께하는 경제도시 남원’을 시정 비전으로 제시했습니다. 취임 후 만인의총을 찾아 참배했습니다.',
+      sources: [{ label: '취임사 원문', url: inaugurationUrl }],
+    },
+    {
+      date: '2026-07',
+      status: '현장 간담회',
+      title: '읍면동 순회 현장소통 간담회',
+      note: '민선 9기 출범을 맞아 읍면동을 찾아 시민 의견을 들었습니다.',
+    },
+    {
+      date: '2026-07',
+      status: '현장 방문',
       title: '노인복지관 · 남원향교 등 시민 현장 방문',
     },
     {
-      date: '2026. 07.',
-      tag: '재정',
-      title: '1호 결재 — 2026년 제3회 추가경정예산 편성 계획',
-      note: '취임 후 첫 결재로 민생·농업·청년 중심의 재정 방향을 제시했습니다.',
-    },
-    {
-      date: '2026. 07. 01.',
-      tag: '취임',
-      title: '민선9기 전북특별자치도 남원시장 취임',
-      note: '취임 후 만인의총을 찾아 참배했습니다.',
-    },
-    {
-      date: '2026. 06. 03.',
-      tag: '선거',
+      date: '2026-06-03',
+      status: '당선',
       title: '제9회 전국동시지방선거 남원시장 당선',
+      sources: [{ label: '연합뉴스 보도', url: 'https://www.yna.co.kr/view/AKR20260603080500055' }],
     },
   ],
 }
@@ -399,6 +439,7 @@ export interface MediaItem {
   title: string
   summary: string
   sourceUrl: string
+  thumbnailUrl?: string
 }
 
 export const media: { title: string; subtitle: string; items: MediaItem[] } = {
@@ -406,11 +447,33 @@ export const media: { title: string; subtitle: string; items: MediaItem[] } = {
   subtitle: '인터뷰와 보도 영상을 한눈에 확인하세요.',
   items: [
     {
+      outlet: '전주MBC News',
+      date: '2026-10-01',
+      title: '남원에 국립의전원 설립…남원의료원도 국립 전환',
+      summary: '국립의전원 남원 설립지 결정과 남원의료원 전환 계획을 다룬 보도입니다.',
+      sourceUrl: 'https://www.youtube.com/watch?v=Ff-aRFoX1a4',
+      thumbnailUrl: 'https://i.ytimg.com/vi/Ff-aRFoX1a4/hqdefault.jpg',
+    },
+    {
       outlet: '헬로tv뉴스',
-      date: '2026-01-20',
-      title: '양충모 전 청장, 남원시장 출마…"3중 위기" 구원투수 자임',
-      summary: '출마 선언과 남원 시정 구상에 대한 지역 뉴스 보도입니다.',
-      sourceUrl: 'https://www.youtube.com/watch?v=x4EC5iaddtY',
+      date: '2026-07-02',
+      title: "'시민 주권 시대' 외친 양충모 남원시장, 알맹이는?",
+      summary: '민선9기 시정 방향과 시민주권 메시지를 점검한 지역 뉴스 영상입니다.',
+      sourceUrl: 'https://www.youtube.com/watch?v=vfVQTavd7UQ',
+    },
+    {
+      outlet: 'KBS전주',
+      date: '2026-06-17',
+      title: '[당선인에게 듣는 지역의 미래] 남원시장 양충모 당선인',
+      summary: '당선인 인터뷰 형식으로 남원의 향후 방향을 다룬 영상입니다.',
+      sourceUrl: 'https://www.youtube.com/watch?v=l35VLnB8n8I',
+    },
+    {
+      outlet: 'JTV뉴스',
+      date: '2026-06-05',
+      title: "63년생 동갑내기⋯남원 '양충모', 임실 '한득수' 당선",
+      summary: '지역 단체장 당선 소식을 묶어 전한 방송 뉴스입니다.',
+      sourceUrl: 'https://www.youtube.com/watch?v=mBg7tGeJcB0',
     },
     {
       outlet: '전주MBC News',
@@ -427,25 +490,11 @@ export const media: { title: string; subtitle: string; items: MediaItem[] } = {
       sourceUrl: 'https://www.youtube.com/watch?v=BtEGtjaeva0',
     },
     {
-      outlet: 'JTV뉴스',
-      date: '2026-06-05',
-      title: "63년생 동갑내기⋯남원 '양충모', 임실 '한득수' 당선",
-      summary: '지역 단체장 당선 소식을 묶어 전한 방송 뉴스입니다.',
-      sourceUrl: 'https://www.youtube.com/watch?v=mBg7tGeJcB0',
-    },
-    {
-      outlet: 'KBS전주',
-      date: '2026-06-17',
-      title: '[당선인에게 듣는 지역의 미래] 남원시장 양충모 당선인',
-      summary: '당선인 인터뷰 형식으로 남원의 향후 방향을 다룬 영상입니다.',
-      sourceUrl: 'https://www.youtube.com/watch?v=l35VLnB8n8I',
-    },
-    {
       outlet: '헬로tv뉴스',
-      date: '2026-07-02',
-      title: "'시민 주권 시대' 외친 양충모 남원시장, 알맹이는?",
-      summary: '민선9기 시정 방향과 시민주권 메시지를 점검한 지역 뉴스 영상입니다.',
-      sourceUrl: 'https://www.youtube.com/watch?v=vfVQTavd7UQ',
+      date: '2026-01-20',
+      title: '양충모 전 청장, 남원시장 출마…"3중 위기" 구원투수 자임',
+      summary: '출마 선언과 남원 시정 구상에 대한 지역 뉴스 보도입니다.',
+      sourceUrl: 'https://www.youtube.com/watch?v=x4EC5iaddtY',
     },
   ],
 }
@@ -499,46 +548,32 @@ export const instagram: {
 }
 
 // ---------------------------------------------------------------------------
-// Press Kit (자료실)
-// 파일은 public/press/ 에 두거나, R2 업로드 후 asset() 경로를 유지하면 됩니다.
+// 자료실
 // ---------------------------------------------------------------------------
 
-export interface PressKitItem {
-  title: string
-  description: string
-  fileUrl: string
-  fileLabel: string
-  available: boolean // 실제 파일 업로드 후 true 로 변경
-}
-
-export const pressKit: { title: string; subtitle: string; notice: string; items: PressKitItem[] } = {
+export const pressKit = {
   title: '자료실',
-  subtitle: '언론·기관용 공식 자료를 제공합니다.',
-  notice: '사진과 자료는 권리 확인 후 사용해 주세요.',
   items: [
     {
-      title: '공식 약력',
-      description: '양충모 시장의 공식 약력과 짧은 소개문',
-      fileUrl: asset('/press/yang-bio.pdf'),
-      fileLabel: 'PDF 다운로드',
-      available: false,
+      title: '민선 9기 공약 실천계획서',
+      description: '남원시가 공개한 5대 분야 50개 공약사업의 총괄 계획',
+      url: 'https://www.namwon.go.kr/resource/mayor/images/download/min9_plan.pdf',
+      linkLabel: 'PDF 보기',
     },
     {
-      title: '프로필 사진',
-      description: '공식 프로필 사진 모음 (고해상도)',
-      fileUrl: asset('/press/yang-profile.zip'),
-      fileLabel: 'ZIP 다운로드',
-      available: false,
+      title: '민선 9기 남원시장 취임사',
+      description: '2026년 7월 1일 취임식에서 발표한 연설문',
+      url: inaugurationUrl,
+      linkLabel: '취임사 원문',
     },
     {
-      title: '보도자료',
-      description: '최근 보도자료 모음',
-      fileUrl: asset('/press/yang-press-release.pdf'),
-      fileLabel: 'PDF 다운로드',
-      available: false,
+      title: '양충모 남원시장 공식 약력',
+      description: '열린시장실에서 제공하는 주요 학력과 경력',
+      url: officialProfileUrl,
+      linkLabel: '공식 약력 보기',
     },
   ],
-  }
+}
 
 // ---------------------------------------------------------------------------
 // Contact
@@ -588,14 +623,12 @@ export interface SourceItem {
 export const footer: {
   copyright: string
   disclaimer: string
-  updated: string
   sourcesTitle: string
   sources: SourceItem[]
 } = {
   copyright: '© 2026 Yang Chungmo. Personal archive site.',
   disclaimer:
     '본 사이트는 양충모 개인 페이지이며, 공식 행정 민원 창구가 아닙니다. 공식 민원은 남원시청 공식 창구를 이용해 주세요.',
-  updated: '본 페이지의 기록은 2026년 7월 기준입니다.',
   sourcesTitle: '출처 / 참고자료',
   sources: [
     { label: '연합뉴스 인터뷰 (2026-06-04)' },
@@ -610,7 +643,7 @@ export const footer: {
       label: '경력 참고: 위키백과 — 양충모',
       url: 'https://ko.wikipedia.org/wiki/%EC%96%91%EC%B6%A9%EB%AA%A8',
     },
-    { label: '학력 확인: 사용자 제공 정보 (남원중학교, 전라고등학교)' },
+    { label: '남원시 열린시장실 공식 약력', url: officialProfileUrl },
     {
       label: 'Instagram 계정: 양충모 (@yangcm01)',
       url: 'https://www.instagram.com/yangcm01/',
