@@ -67,17 +67,7 @@ export default function App() {
     const updateScrollMotion = () => {
       const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight)
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
-      const hero = document.querySelector<HTMLElement>('.hero')
-      const heroRect = hero?.getBoundingClientRect()
-      const heroProgress =
-        heroRect && heroRect.height > 0
-          ? Math.min(1, Math.max(0, -heroRect.top / heroRect.height))
-          : 0
-
       root.style.setProperty('--scroll-progress', progress.toFixed(4))
-      root.style.setProperty('--hero-bg-y', `${heroProgress * 28}px`)
-      root.style.setProperty('--hero-content-y', `${heroProgress * -18}px`)
-      root.style.setProperty('--hero-figure-y', `${heroProgress * 16}px`)
       root.classList.toggle('page-is-scrolled', window.scrollY > 12)
       setActiveNav()
       ticking = false
@@ -153,6 +143,7 @@ export default function App() {
     elements.forEach((el) => {
       if (!el.classList.contains('is-visible')) observer.observe(el)
     })
+    document.querySelectorAll('[data-animate-on-scroll]').forEach((el) => observer.observe(el))
 
     const sectionObserver = new IntersectionObserver(
       (entries) => {

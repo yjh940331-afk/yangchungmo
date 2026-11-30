@@ -51,15 +51,20 @@ export const nav: NavItem[] = [
 // Hero
 // ---------------------------------------------------------------------------
 
+const hyanggyoVisit = {
+  image: asset('/images/gallery/hyanggyo.jpg'),
+  alt: '남원향교에서 시민과 두 손을 맞잡고 인사하는 양충모 남원시장',
+  caption: '남원향교 방문',
+  date: '2026. 07.',
+}
+
 export const hero = {
-  position: '더불어민주당 · 전북특별자치도 남원시장',
-  headline: '예산을 아는 시장,\n시민과 함께 남원의 경제를 다시 세웁니다.',
-  subheadline:
-    '기획재정부와 새만금개발청에서 쌓은 예산·재정·정책 경험을 남원의 변화와 시민의 삶으로 연결하겠습니다.',
-  profileImage: asset('/images/yang-conversation.jpg'),
-  profileImageAlt: '대화를 나누는 양충모 남원시장',
+  position: '민선 9기 남원시장',
+  headline: '시민과 함께하는 경제도시 남원',
+  subheadline: '기획재정부와 새만금개발청에서 쌓은 예산·재정 경험을 남원 시정에 이어갑니다.',
+  photo: hyanggyoVisit,
   ctas: [
-    { label: '최근 시정 보기', href: '#journal', variant: 'primary' as const },
+    { label: '시정 기록 보기', href: '#journal', variant: 'primary' as const },
     { label: '공약 실천계획', href: '#vision', variant: 'secondary' as const },
   ],
 }
@@ -201,7 +206,30 @@ export const career: { title: string; caption: string; groups: CareerGroup[] } =
 const mayorOffice = 'https://www.namwon.go.kr/mayor'
 const pledgePlanUrl = `${mayorOffice}/index.do?menuUid=9be51b0e9e1479a4019ed81981db70af`
 const officialProfileUrl = `${mayorOffice}/index.do?menuUid=9be51b0e9e1479a4019ed81640507052`
-const inaugurationUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0e9e1479a4019ef2fd6a2d466a&menuUid=9be51b0e9e1479a4019ed8168e2e705a&postUid=9be51b0f9efe03dc019f205f416440b7`
+const speechPostUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0e9e1479a4019ef2fd6a2d466a&menuUid=9be51b0e9e1479a4019ed8168e2e705a&postUid=`
+const inaugurationUrl = `${speechPostUrl}9be51b0f9efe03dc019f205f416440b7`
+const photoPostUrl = `${mayorOffice}/board/post/view.do?boardUid=9be51b0f9e147bbd019edd7207773c49&menuUid=9be51b0e9e1479a4019ed817820b7071&postUid=`
+const photoLicenseUrl = 'https://www.kogl.or.kr/info/licenseType4.do'
+const photos = {
+  lacquer: {
+    id: 'photo-lacquer-exhibition',
+    image: asset('/images/gallery/lacquer-exhibition.jpg'),
+    alt: '남원시 옻칠·갈이 교육 수료생 전시에서 옻칠 작품을 살펴보는 양충모 시장',
+    caption: '옻칠·갈이 교육 수료생 전시 관람',
+    date: '2026. 11. 27.',
+    sourceUrl: `${photoPostUrl}9be51b0fa17c779f01a21bc4c82e2d30`,
+    licenseUrl: photoLicenseUrl,
+  },
+  clinic: {
+    id: 'photo-rural-clinic-bus',
+    image: asset('/images/gallery/rural-clinic-bus.jpg'),
+    alt: '농촌 왕진버스 현장에서 사업 관계자들과 인사를 나누는 양충모 시장',
+    caption: '찾아가는 농촌 왕진버스 현장',
+    date: '2026. 11. 25.',
+    sourceUrl: `${photoPostUrl}9be51b0fa17c779f01a2158da2504f90`,
+    licenseUrl: photoLicenseUrl,
+  },
+}
 
 export const vision = {
   title: '민선 9기 공약 실천계획',
@@ -236,24 +264,129 @@ export const vision = {
 // 날짜는 YYYY-MM-DD 또는 YYYY-MM 형식으로 최신 항목부터 입력합니다.
 // ---------------------------------------------------------------------------
 
-interface JournalSource {
+export interface JournalSource {
   label: string
   url: string
 }
 
 export interface JournalEntry {
+  id: string
   date: string
   status: string
   title: string
   note?: string
   sources?: JournalSource[]
-  featured?: boolean
+  photoId?: string
 }
+
+const medicalAnnouncement = { label: '보건복지부 소재지 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783928' }
+const medicalDecreeDecision = { label: '보건복지부 시행령안 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790534' }
+const medicalLaw = { label: '법률 원문', url: 'https://www.law.go.kr/lsInfoP.do?efYd=20261127&lsiSeq=286295' }
+const medicalDecree = { label: '시행령 원문', url: 'https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292071' }
+const budgetReport = { label: '연합뉴스 예산안 보도', url: 'https://www.yna.co.kr/view/AKR20261120072700055' }
+const budgetItems = { label: '아주경제 예산안 보도', url: 'https://www.ajunews.com/view/20261121093729903' }
+const councilSchedule = { label: '시의회 정례회 일정', url: 'https://live.council.namwon.go.kr/board/view_board.jsp?board_id=notice&contents_no=85' }
+const pledgePlan = { label: '남원시 공약 실천계획', url: pledgePlanUrl }
+const chunhyangReport = { label: '뉴스1 보고회 보도', url: 'https://www.news1.kr/local/jeonbuk/6344177' }
+
+export interface CityIssue {
+  id: string
+  label: string
+  title: string
+  status: string
+  summary: string
+  milestones: { date: string; title: string; sources: JournalSource[] }[]
+  next: { title: string; sources: JournalSource[] }
+  highlights?: {
+    title: string
+    items: { title: string; description: string; source?: JournalSource }[]
+  }
+  sources: JournalSource[]
+}
+
+export const cityIssues: CityIssue[] = [
+  {
+    id: 'issue-medical-school',
+    label: '공공의료',
+    title: '국립의전원 남원 설립',
+    status: '법률·시행령 시행',
+    summary: '보건복지부가 국립의학전문대학원 소재지를 남원으로 결정했습니다. 지역의 필수·공공의료를 담당할 인력을 양성하는 사업입니다.',
+    milestones: [
+      { date: '2026-10-01', title: '국립의학전문대학원 남원 소재지 결정', sources: [medicalAnnouncement] },
+      { date: '2026-11-24', title: '설립·운영 시행령 제정안 국무회의 의결', sources: [medicalDecreeDecision] },
+      { date: '2026-11-27', title: '설립·운영 법률과 시행령 시행', sources: [medicalLaw, medicalDecree] },
+    ],
+    next: {
+      title: '복지부는 캠퍼스 건축 설계 공모와 교육과정 개발을 추진하며 2029년 개교를 목표로 하고 있습니다.',
+      sources: [{ label: '보건복지부 설립준비위원회 브리핑', url: 'https://www.korea.kr/briefing/policyBriefingView.do?newsId=156783968' }],
+    },
+    sources: [medicalAnnouncement, medicalLaw, medicalDecree],
+  },
+  {
+    id: 'issue-budget-2027',
+    label: '2027년 남원시 본예산안',
+    title: '1조 1,069억 원',
+    status: '시의회 제출',
+    summary: '남원시가 시의회에 제출한 2027년 본예산안은 1조 1,069억 원입니다. 2026년 본예산 대비 485억 원(4.6%) 늘어난 규모입니다.',
+    milestones: [
+      { date: '2026-11-20', title: '남원시, 2027년 본예산안 시의회 제출 발표', sources: [budgetReport] },
+    ],
+    highlights: {
+      title: '예산안 주요 항목',
+      items: [
+        { title: '시내버스 1,000원 단일요금제', description: '손실보상금 26억 원' },
+        { title: '어르신 무상교통', description: '11억 원' },
+        { title: '스마트농업 육성', description: '144억 원' },
+      ],
+    },
+    next: { title: '제285회 남원시의회 정례회에서 예산안을 심사하며, 12월 18일 제3차 본회의 의결이 예정돼 있습니다.', sources: [councilSchedule, budgetItems] },
+    sources: [budgetReport, budgetItems, councilSchedule],
+  },
+  {
+    id: 'issue-pledges',
+    label: '민선 9기 공약',
+    title: '5대 분야 50개 사업',
+    status: '실천계획 공개',
+    summary: '남원시가 경제·참여·인구·문화·복지 5개 분야에 걸쳐 50개 사업의 실천계획을 공개했습니다.',
+    milestones: [
+      { date: '2026-10-08', title: '민선 9기 5대 분야 50개 공약 확정 발표', sources: [pledgePlan] },
+      { date: '2026-11-05', title: '춘향제 중장기 발전방안 연구용역 최종보고회', sources: [chunhyangReport] },
+    ],
+    highlights: {
+      title: '대표 공약 진행 기록',
+      items: [
+        { title: '국립의전원 남원 설립 및 기능 확대', description: '11월 27일 법률·시행령 시행', source: { label: '사업 계획 PDF', url: 'https://www.namwon.go.kr/resource/mayor/images/download/3-1.pdf' } },
+        { title: '남원형 청년정착 원스톱 지원체계', description: '사업 실천계획 공개', source: { label: '사업 계획 PDF', url: 'https://www.namwon.go.kr/resource/mayor/images/download/3-4.pdf' } },
+        { title: '춘향제 100주년 프로젝트', description: '11월 5일 중장기 발전방안 연구용역 최종보고회', source: { label: '사업 계획 PDF', url: 'https://www.namwon.go.kr/resource/mayor/images/download/4-2.pdf' } },
+      ],
+    },
+    next: { title: '남원시는 연구용역 결과를 제97회 춘향제 기본계획과 2030년 100주년 준비에 반영할 계획입니다.', sources: [{ label: '아주경제 보고회 보도', url: 'https://www5.ajunews.com/view/20261105112708515' }] },
+    sources: [pledgePlan],
+  },
+]
 
 export const journal: { updated: string; entries: JournalEntry[] } = {
   updated: '2026-11-30',
   entries: [
     {
+      id: 'medical-school-law',
+      date: '2026-11-27',
+      status: '법률·시행령 시행',
+      title: '국립의전원 설립·운영 법률과 시행령 시행',
+      note: '남원 설립이 결정된 국립의학전문대학원의 설립·운영에 관한 법률과 시행령이 시행됐습니다.',
+      sources: [medicalLaw, medicalDecree],
+    },
+    {
+      id: 'lacquer-exhibition',
+      date: '2026-11-27',
+      status: '현장 방문',
+      title: '남원시 옻칠·갈이 교육 수료생 전시 관람',
+      note: '남원시청 강당에서 열린 옻칠·갈이 교육 수료생의 작품 전시를 찾았습니다.',
+      sources: [{ label: '열린시장실 현장 기록', url: photos.lacquer.sourceUrl }],
+      photoId: photos.lacquer.id,
+    },
+    {
+      id: 'national-budget-request',
       date: '2026-11-26',
       status: '국비 반영 건의',
       title: '국회 방문, 2027년 주요 사업 국비 반영 요청',
@@ -261,10 +394,12 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
       sources: [{ label: '뉴스핌 보도', url: 'https://www.newspim.com/news/view/20261126001171' }],
     },
     {
+      id: 'rural-clinic-bus',
       date: '2026-11-25',
       status: '현장 방문',
       title: '찾아가는 농촌 왕진버스 현장 방문',
       note: '남원농협의 왕진버스 현장을 찾았습니다. 왕진버스는 농촌 주민에게 진료·상담과 구강검진 등을 제공했습니다.',
+      photoId: photos.clinic.id,
       sources: [
         {
           label: '열린시장실 일정',
@@ -274,28 +409,23 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
       ],
     },
     {
+      id: 'medical-school-decree',
       date: '2026-11-24',
       status: '시행령안 의결',
       title: '국립의전원 남원 설립, 운영 기준 마련',
       note: '보건복지부는 10월 1일 국립의전원 소재지를 남원으로 결정했습니다. 2029년 개교를 목표로 학생 선발과 학비 지원 등 운영 기준을 마련했습니다.',
-      sources: [
-        { label: '복지부 소재지 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783928' },
-        { label: '복지부 시행령 자료', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790534' },
-      ],
-      featured: true,
+      sources: [medicalAnnouncement, medicalDecreeDecision],
     },
     {
+      id: 'budget-2027-submission',
       date: '2026-11-20',
       status: '시의회 제출',
       title: '2027년 남원시 본예산안 1조 1,069억 원',
       note: '남원시는 2026년 본예산보다 4.6% 늘어난 예산안을 시의회에 제출했다고 밝혔습니다. 스마트농업 육성에 144억 원을 편성했습니다.',
-      sources: [
-        { label: '연합뉴스 보도', url: 'https://www.yna.co.kr/view/AKR20261120072700055' },
-        { label: '시의회 심사 일정', url: 'https://live.council.namwon.go.kr/board/view_board.jsp?board_id=notice&contents_no=85' },
-      ],
-      featured: true,
+      sources: [budgetReport, councilSchedule],
     },
     {
+      id: 'horse-industry-agreement',
       date: '2026-11-13',
       status: '업무협약 체결',
       title: '남원·임실·순창, 전북권 말산업 공동 추진 협약',
@@ -303,6 +433,15 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
       sources: [{ label: '연합뉴스 보도', url: 'https://www.yna.co.kr/view/AKR20261113122300055' }],
     },
     {
+      id: 'chunhyang-centennial-report',
+      date: '2026-11-05',
+      status: '연구용역 최종보고회',
+      title: '춘향제 100주년을 앞두고 중장기 발전방안 논의',
+      note: '2030년 100주년을 준비하며 남원시는 축제의 역사와 지역 문화자원을 연중 관광 콘텐츠로 연결하는 방안을 논의했습니다.',
+      sources: [chunhyangReport],
+    },
+    {
+      id: 'education-cooperation',
       date: '2026-11-04',
       status: '정책 간담회',
       title: '전북교육청과 남원 교육 현안 논의',
@@ -310,26 +449,29 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
       sources: [{ label: '전북교육청 보도자료', url: 'https://www.jbe.go.kr/board/view.jbe?boardId=BBS_0000222&dataSid=1208343&menuCd=DOM_000000107005000000&paging=ok&searchOperation=AND&startPage=6' }],
     },
     {
+      id: 'pledge-plan',
       date: '2026-10-08',
       status: '실천계획 공개',
       title: '민선 9기 5대 분야 50개 공약 확정',
       note: '취임 100일을 맞아 경제·참여·인구·문화·복지 분야의 공약을 공개했습니다. 사업별 계획은 남원시 열린시장실에서 확인할 수 있습니다.',
-      sources: [{ label: '공약 실천계획', url: pledgePlanUrl }],
-      featured: true,
+      sources: [pledgePlan],
     },
     {
+      id: 'medical-school-location',
       date: '2026-10-01',
       status: '소재지 확정',
       title: '국립의학전문대학원 남원 설립지 확정',
       note: '보건복지부 설립준비위원회가 국립의전원 소재지를 남원으로 결정했습니다.',
-      sources: [{ label: '보건복지부 발표', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156783928' }],
+      sources: [medicalAnnouncement],
     },
     {
+      id: 'agriculture-briefing',
       date: '2026-07-07',
       status: '업무 보고회',
       title: '미래산업농정국 2026년 주요업무계획 보고회 주재',
     },
     {
+      id: 'supplementary-budget',
       date: '2026-07-02',
       status: '취임 첫 결재',
       title: '2026년 제3회 추가경정예산 편성 계획 결재',
@@ -337,6 +479,7 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
       sources: [{ label: '뉴스핌 보도', url: 'https://www.newspim.com/news/view/20260702000914' }],
     },
     {
+      id: 'inauguration',
       date: '2026-07-01',
       status: '취임',
       title: '민선 9기 전북특별자치도 남원시장 취임',
@@ -344,17 +487,20 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
       sources: [{ label: '취임사 원문', url: inaugurationUrl }],
     },
     {
+      id: 'townhall-tour',
       date: '2026-07',
       status: '현장 간담회',
       title: '읍면동 순회 현장소통 간담회',
       note: '민선 9기 출범을 맞아 읍면동을 찾아 시민 의견을 들었습니다.',
     },
     {
+      id: 'community-visits',
       date: '2026-07',
       status: '현장 방문',
       title: '노인복지관 · 남원향교 등 시민 현장 방문',
     },
     {
+      id: 'local-election',
       date: '2026-06-03',
       status: '당선',
       title: '제9회 전국동시지방선거 남원시장 당선',
@@ -370,11 +516,14 @@ export const journal: { updated: string; entries: JournalEntry[] } = {
 // ---------------------------------------------------------------------------
 
 export interface GalleryItem {
+  id?: string
   image: string
   alt: string
   caption: string
   date?: string
   available: boolean
+  sourceUrl?: string
+  licenseUrl?: string
 }
 
 export const gallery: { title: string; subtitle: string; notice: string; items: GalleryItem[] } = {
@@ -382,6 +531,8 @@ export const gallery: { title: string; subtitle: string; notice: string; items: 
   subtitle: '현장에서 시민을 만나는 순간들을 기록합니다.',
   notice: '현장 사진은 초상권·저작권 확인 후 게시합니다.',
   items: [
+    { ...photos.lacquer, available: true },
+    { ...photos.clinic, available: true },
     {
       image: asset('/images/gallery/inauguration.jpg'),
       alt: '민선9기 남원시장 취임식 행사장에서 참석자들과 함께한 모습',
@@ -411,10 +562,7 @@ export const gallery: { title: string; subtitle: string; notice: string; items: 
       available: true,
     },
     {
-      image: asset('/images/gallery/hyanggyo.jpg'),
-      alt: '남원향교를 방문해 시민과 인사를 나누는 모습',
-      caption: '남원향교 방문',
-      date: '2026. 07.',
+      ...hyanggyoVisit,
       available: true,
     },
     {
@@ -561,16 +709,30 @@ export const pressKit = {
       linkLabel: 'PDF 보기',
     },
     {
-      title: '민선 9기 남원시장 취임사',
-      description: '2026년 7월 1일 취임식에서 발표한 연설문',
-      url: inaugurationUrl,
-      linkLabel: '취임사 원문',
-    },
-    {
       title: '양충모 남원시장 공식 약력',
       description: '열린시장실에서 제공하는 주요 학력과 경력',
       url: officialProfileUrl,
       linkLabel: '공식 약력 보기',
+    },
+  ],
+  speeches: [
+    {
+      title: '역대 춘향, 남원의 자산에서 K-문화자산으로 새 역사를',
+      description: '2026. 09. 28. · 전북일보 기고',
+      url: `${speechPostUrl}9be51b0e9f7d088301a0efdd2f5b6d4b`,
+      linkLabel: '기고 원문',
+    },
+    {
+      title: '국립의전원, 무엇을 지킬 것인가의 문제',
+      description: '2026. 07. 28. · 전북일보 기고',
+      url: `${speechPostUrl}9be51b0e9f7d088301a0efdbec216d0b`,
+      linkLabel: '기고 원문',
+    },
+    {
+      title: '민선 9기 남원시장 취임사',
+      description: '2026. 07. 01. · 취임식 연설',
+      url: inaugurationUrl,
+      linkLabel: '취임사 원문',
     },
   ],
 }

@@ -10,10 +10,10 @@ export default function Gallery() {
 
         <ul className="gallery-grid">
           {gallery.items.map((item) => (
-            <li key={item.caption} className="gallery-item reveal">
+            <li key={item.caption} id={item.id} tabIndex={item.id ? -1 : undefined} className="gallery-item reveal">
               <figure>
                 {item.available ? (
-                  <img src={item.image} alt={item.alt} loading="lazy" />
+                  <img className={item.sourceUrl ? 'gallery-original' : undefined} src={item.image} alt={item.alt} loading="lazy" />
                 ) : (
                   <div
                     className="gallery-placeholder"
@@ -30,6 +30,13 @@ export default function Gallery() {
                   {item.date && <time>{item.date}</time>}
                 </figcaption>
               </figure>
+              {item.sourceUrl && item.licenseUrl && (
+                <p className="gallery-credit">
+                  <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">남원시 홍보전산과</a>
+                  {' · '}
+                  <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer">공공누리 제4유형</a>
+                </p>
+              )}
             </li>
           ))}
         </ul>
